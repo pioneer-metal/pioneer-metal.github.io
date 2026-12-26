@@ -6,7 +6,7 @@ A full redesign for purchasing teams, window and door manufacturers, constructio
 
 ## Subject inventory
 
-- Pioneer Metal Products Factory, with its red emblem and silver material.
+- Hebei Pioneer Metal Products Factory, with its red emblem and silver material.
 - Cold-rolled steel sections for window systems and industrial infrastructure.
 - Steel reinforcement for uPVC and aluminium windows and doors.
 - Drywall and ceiling framing.
