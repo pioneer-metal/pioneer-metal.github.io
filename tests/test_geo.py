@@ -8,8 +8,7 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 HOST = "https://pioneer-metal.github.io"
-ROUTES = ("", "about.html", "products.html", "news.html", "contact.html",
-          "upvc-steel-reinforcement.html")
+ROUTES = ("", "about.html", "products.html", "news.html", "contact.html")
 LOCALES = ("en", "es", "pt")
 
 
@@ -84,39 +83,37 @@ class GeoPagesTest(unittest.TestCase):
                     self.assertTrue(any(node.get("inLanguage") == locale and node.get("url") == canonical[0]
                                         for node in graph))
 
-    def test_product_page_has_product_and_breadcrumb_data(self):
+    def test_catalogue_publishes_reinforcement_information(self):
+        specs = json.loads((ROOT / "site/reinforcement.json").read_text(encoding="utf-8"))
         for locale in LOCALES:
-            page = page_at(file_for(route_path("upvc-steel-reinforcement.html", locale)))
-            types = {node["@type"] for node in page.schemas[0]["@graph"]}
-            self.assertTrue({"Product", "BreadcrumbList", "Organization"} <= types)
-            self.assertGreaterEqual(len(page.attrs("table")), 1)
-            self.assertEqual(page.selects["language"], list(LOCALES))
-            self.assertEqual(page.selects["theme-select"], ["system", "light", "dark"])
-
-    def test_reinforcement_belongs_to_catalogue(self):
-        for locale in LOCALES:
-            catalogue_path = file_for(route_path("products.html", locale))
-            detail_path = file_for(route_path("upvc-steel-reinforcement.html", locale))
-            catalogue, detail = page_at(catalogue_path), page_at(detail_path)
-            graph = catalogue.schemas[0]["@graph"]
-            self.assertTrue(any(node["@type"] == "CollectionPage" for node in graph))
+            path = file_for(route_path("products.html", locale))
+            page = page_at(path)
+            html = path.read_text(encoding="utf-8")
+            graph = page.schemas[0]["@graph"]
+            types = {node["@type"] for node in graph}
+            self.assertTrue({"CollectionPage", "Product", "ItemList", "BreadcrumbList"} <= types)
             items = next(node for node in graph if node["@type"] == "ItemList")["itemListElement"]
-            self.assertEqual(items[0]["url"], HOST + "/" + route_path("upvc-steel-reinforcement.html", locale))
-            self.assertEqual(len(items), 3)
-            self.assertTrue(any((catalogue_path.parent / a.get("href", "")).resolve() == detail_path
-                                for a in catalogue.attrs("a")))
-            self.assertTrue(any((detail_path.parent / a.get("href", "")).resolve() == catalogue_path
-                                and a.get("data-i18n") == "nav-products"
-                                for a in detail.attrs("a")))
-            breadcrumb = next(node for node in detail.schemas[0]["@graph"]
-                              if node["@type"] == "BreadcrumbList")
-            self.assertEqual(breadcrumb["itemListElement"][1]["item"],
-                             HOST + "/" + route_path("products.html", locale))
-            for page in (catalogue, detail):
-                models = {a.get("id") for _, a in page.tags
-                          if "section-model" in a.get("class", "").split()}
-                self.assertEqual(models, {"section-c", "section-u", "section-tube"})
-                self.assertTrue(any("data-reveal" in a for a in page.attrs("figure")))
+            catalogue_url = HOST + "/" + route_path("products.html", locale)
+            self.assertEqual([item["url"] for item in items],
+                             [catalogue_url + "#" + anchor for anchor in ("reinforcement", "drywall", "custom")])
+            for values in specs.values():
+                for value in values.values():
+                    self.assertIn(value, html)
+            for key in ("geo_order_step1", "geo_order_step2", "geo_order_step3"):
+                self.assertIn(f'data-i18n="{key}"', html)
+            self.assertEqual({a.get("id") for _, a in page.tags if "section-model" in a.get("class", "").split()},
+                             {"section-c", "section-u", "section-tube"})
+            self.assertTrue(any(a.get("href") == "#regular-sections" for a in page.attrs("a")))
+            self.assertIsNone(re.search(r'<th[^>]*>\s*</th>', html))
+            home = page_at(file_for(route_path("", locale)))
+            self.assertTrue(any(a.get("data-profile-destination") is not None
+                                and urlsplit(a.get("href", "")).fragment == "reinforcement"
+                                for a in home.attrs("a")))
+
+    def test_retired_reinforcement_pages_are_not_published(self):
+        for locale in LOCALES:
+            self.assertFalse(file_for(route_path("upvc-steel-reinforcement.html", locale)).exists())
+        self.assertNotIn("upvc-steel-reinforcement.html", (ROOT / "sitemap.xml").read_text(encoding="utf-8"))
 
     def test_local_links_and_fragments_resolve(self):
         paths = [file_for(route_path(route, locale)) for route in ROUTES for locale in LOCALES]
@@ -141,11 +138,6 @@ class GeoPagesTest(unittest.TestCase):
                         if url.fragment and target.suffix == ".html":
                             ids = {item.get("id") for _, item in page_at(target).tags}
                             self.assertIn(unquote(url.fragment), ids)
-
-    def test_generated_tables_have_visible_labels(self):
-        for locale in LOCALES:
-            path = file_for(route_path("upvc-steel-reinforcement.html", locale))
-            self.assertIsNone(re.search(r'<th[^>]*>\s*</th>', path.read_text(encoding="utf-8")))
 
     def test_home_heading_names_the_product_category(self):
         for locale in LOCALES:

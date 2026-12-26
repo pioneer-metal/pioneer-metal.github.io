@@ -25,13 +25,13 @@
   <p data-i18n="p1-desc" data-reveal="">
    High-strength galvanized steel profiles for uPVC/aluminium window and door systems.
   </p>
-  <p data-i18n="catalogue_intro" data-reveal="">
-   Explore the reinforcement-steel range in our product catalogue.
+  <p data-i18n="geo_upvc_intro" data-reveal="">
+   Pioneer Metal supplies galvanized steel reinforcement in C, U and tube sections for uPVC window and door systems.
   </p>
   <a class="button" data-i18n="btn-catalog" href="{{asset:Pioneer_2025_ReinforcementSteel.pdf}}" rel="noopener" target="_blank">
    Download e-catalog
   </a>
-  <a class="text-link" data-i18n="geo_upvc_details" href="upvc-steel-reinforcement.html" data-reveal="">Explore reinforcement specifications</a>
+  <a class="text-link" data-i18n="geo_upvc_details" href="#regular-sections" data-reveal="">Explore reinforcement specifications</a>
   <a class="text-link" data-i18n="discuss_section" href="contact.html?product=Steel%20Reinforcement">
    Discuss your section
   </a>
@@ -45,7 +45,124 @@
   <img alt="A bundle of galvanized rectangular steel sections" class="" decoding="async" loading="lazy" src="resources/Products_010.jpg"/>
  </figure>
 </div>
-{{reinforcement_sections}}
+<section class="regular-sections section-space wrap" data-section-selector="" id="regular-sections">
+ <div class="showcase-heading">
+  <h2 data-i18n="regular_sections" data-reveal="">
+   Regular sections
+  </h2>
+  <p data-i18n="ranges_intro" data-reveal="">
+   Catalogue ranges for our C, U and tube reinforcement profiles.
+  </p>
+ </div>
+ <nav aria-label="Section shape" class="section-options">
+  <a aria-current="true" class="is-active" data-section="c" href="#section-c">
+   C
+  </a>
+  <a data-section="u" href="#section-u">
+   U
+  </a>
+  <a data-section="tube" href="#section-tube">
+   Tube
+  </a>
+ </nav>
+ <div class="section-model" id="section-c">
+  <figure class="section-diagram" data-reveal="">
+   <svg aria-label="C steel section schematic" role="img" viewbox="0 0 440 340">
+    <path d="M100 65H116V274H310V170H220V154H326V290H100Z" fill="currentColor" fill-rule="evenodd">
+    </path>
+   </svg>
+   <figcaption data-i18n="not_to_scale">
+    Schematic, not to scale.
+   </figcaption>
+  </figure>
+  <div class="section-specs" data-reveal="">
+   <h3>
+    C
+   </h3>
+   <table>
+    <caption class="visually-hidden">
+     C section catalogue dimensions
+    </caption>
+    <tbody>
+   {{spec_rows:C}}
+   </tbody>
+   </table>
+   <a class="button" data-i18n="discuss_section" href="contact.html?product=Steel%20Reinforcement&amp;section=C">
+    Discuss your section
+   </a>
+  </div>
+ </div>
+ <div class="section-model" id="section-u">
+  <figure class="section-diagram" data-reveal="">
+   <svg aria-label="U steel section schematic" role="img" viewbox="0 0 440 340">
+    <path d="M100 65H116V274H324V65H340V290H100Z" fill="currentColor" fill-rule="evenodd">
+    </path>
+   </svg>
+   <figcaption data-i18n="not_to_scale">
+    Schematic, not to scale.
+   </figcaption>
+  </figure>
+  <div class="section-specs" data-reveal="">
+   <h3>
+    U
+   </h3>
+   <table>
+    <caption class="visually-hidden">
+     U section catalogue dimensions
+    </caption>
+    <tbody>
+   {{spec_rows:U}}
+   </tbody>
+   </table>
+   <a class="button" data-i18n="discuss_section" href="contact.html?product=Steel%20Reinforcement&amp;section=U">
+    Discuss your section
+   </a>
+  </div>
+ </div>
+ <div class="section-model" id="section-tube">
+  <figure class="section-diagram" data-reveal="">
+   <svg aria-label="Tube steel section schematic" role="img" viewbox="0 0 440 340">
+    <path d="M75 90H365V270H75ZM91 106V254H349V106Z" fill="currentColor" fill-rule="evenodd">
+    </path>
+   </svg>
+   <figcaption data-i18n="not_to_scale">
+    Schematic, not to scale.
+   </figcaption>
+  </figure>
+  <div class="section-specs" data-reveal="">
+   <h3>
+    Tube
+   </h3>
+   <table>
+    <caption class="visually-hidden">
+     Tube section catalogue dimensions
+    </caption>
+    <tbody>
+   {{spec_rows:Tube}}
+   </tbody>
+   </table>
+   <a class="button" data-i18n="discuss_section" href="contact.html?product=Steel%20Reinforcement&amp;section=Tube">
+    Discuss your section
+   </a>
+  </div>
+ </div>
+ <p class="section-note" data-i18n="verify_fit">
+  Confirm the dimensions against your uPVC profile before ordering.
+ </p>
+ <a class="text-link" data-i18n="catalogue_specs" href="{{asset:Pioneer_2025_ReinforcementSteel.pdf}}#page=3" rel="noopener" target="_blank">
+  Catalogue specifications
+ </a>
+ <div class="reinforcement-quote">
+  <h3 data-reveal data-i18n="geo_order_title">Reinforcement quotations</h3>
+  <p data-reveal class="lead" data-i18n="geo_order_intro">For a quotation, share your application and the profile drawing with our sales team.</p>
+  <ul class="reinforcement-quote-list" data-reveal>
+   <li data-i18n="geo_order_step1">Provide the section shape and drawing with dimensions.</li>
+   <li data-i18n="geo_order_step2">Include the material grade and thickness required for your project.</li>
+   <li data-i18n="geo_order_step3">Share the quantity and delivery destination.</li>
+  </ul>
+  <a data-reveal class="button" data-i18n="geo_inquire" data-inquiry="upvc-reinforcement" href="contact.html?product=Steel%20Reinforcement">Request a quotation</a>
+ </div>
+</section>
 <section class="product-chapter reverse section-space wrap" id="drywall">
  <figure class="product-main-image" data-reveal="">
   <img alt="Steel framing sections for drywall and ceiling systems" class="" data-local="resources/Products_02.jpeg" decoding="async" loading="lazy" src="{{asset:Products_02.jpeg}}"/>

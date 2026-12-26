@@ -16,7 +16,7 @@
 
     const requestedLanguage = new URLSearchParams(location.search).get('lang');
     const savedLanguage = storage.get('preferred-lang');
-    let currentLanguage = staticLocale === 'en' && !root.hasAttribute('data-static-only')
+    let currentLanguage = staticLocale === 'en'
         ? [requestedLanguage, savedLanguage].find(lang => legacyLocales.includes(lang)) || 'en'
         : staticLocale;
     const profiles = {
@@ -96,8 +96,7 @@
         const description = selector.querySelector('[data-profile-description]');
         description.dataset.i18n = profile.description;
         setCopy(description, translate(profile.description));
-        const destination = selectedProfile === 'reinforcement'
-            ? 'upvc-steel-reinforcement.html' : `products.html#${selectedProfile}`;
+        const destination = `products.html#${selectedProfile}`;
         const localePrefix = staticLocales.includes(staticLocale) && staticLocale !== 'en' ? `${staticLocale}/` : '';
         selector.querySelector('[data-profile-destination]').href = siteUrl(localePrefix + destination);
         selector.querySelectorAll('[data-profile]').forEach(option => {

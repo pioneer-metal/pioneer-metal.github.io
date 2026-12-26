@@ -8,7 +8,6 @@ from urllib.parse import urlsplit, urlunsplit
 LOCALES = ("en", "es", "pt")
 ROUTES = {
     "index": "",
-    "upvc-reinforcement": "upvc-steel-reinforcement.html",
 }
 
 

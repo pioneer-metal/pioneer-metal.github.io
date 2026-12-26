@@ -433,15 +433,7 @@ html:not(.enhanced) .home .monument-hero { min-height: calc(100svh - 88px - var(
 
 .footer-legal-name { margin: 16px 0 0; color: var(--deep-muted); font-size: var(--step-small); max-width: none; }
 
-.geo-breadcrumb {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px;
-    color: var(--muted);
-    font-size: var(--step-small);
-}
-.geo-breadcrumb a, .geo-languages a {
+.geo-languages a {
     text-decoration: underline;
     text-underline-offset: 4px;
 }
@@ -453,9 +445,8 @@ html:not(.enhanced) .home .monument-hero { min-height: calc(100svh - 88px - var(
     padding-inline: 0;
 }
 .geo-languages [aria-current] { font-weight: 600; }
-.geo-order-list { padding-inline-start: 24px; }
-.geo-order-list li + li { margin-top: 8px; }
-.geo-order .intro-body { max-width: 70ch; margin-inline-start: 33.333%; }
-@media (max-width: 900px) {
-    .geo-order .intro-body { margin-inline-start: 0; }
-}
+.reinforcement-quote { margin-top: 56px; max-width: 70ch; }
+.reinforcement-quote h3 { margin-bottom: 16px; }
+.reinforcement-quote-list { padding-inline-start: 24px; }
+.reinforcement-quote-list li + li { margin-top: 8px; }
+.reinforcement-quote .button { margin-top: 24px; background: var(--light); color: var(--deep); }

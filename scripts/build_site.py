@@ -19,7 +19,6 @@ PAGES = {'index': ('home', 'Steel profiles, formed at Pioneer'),
          'products': ('products', 'Steel profiles and custom fabrication'),
          'news': ('news', 'Global exhibitions'),
          'contact': ('contact', 'Start a conversation')}
-PAGES.update({'upvc-reinforcement': ('products', 'Galvanized steel reinforcement')})
 EVENTS = json.loads((ROOT / 'site/events.json').read_text(encoding='utf-8'))
 seen_event_ids = set()
 for event in EVENTS:
@@ -87,8 +86,8 @@ PAGE_META = {
     'products': {
         'title': 'Steel Profiles and Custom Fabrication | Pioneer Metal',
         'description': (
-            'Explore Pioneer Metal steel reinforcement for uPVC windows and doors, drywall and ceiling '
-            'sections, and custom steel fabrication.'
+            'Explore C, U and tube steel reinforcement for uPVC windows and doors, drywall and ceiling '
+            'sections, and custom fabrication from Pioneer Metal.'
         ),
         'image': 'resources/Products_01.jpg',
     },
@@ -188,7 +187,7 @@ def product_schema():
     )
     return {
         '@type': 'Product',
-        '@id': f'{BASE_URL}/upvc-steel-reinforcement.html#product',
+        '@id': f'{BASE_URL}/products.html#reinforcement-product',
         'name': 'uPVC Window Reinforcement Steel',
         'alternateName': [
             'Reinforcement steel for uPVC windows and doors',
@@ -205,7 +204,7 @@ def product_schema():
         'material': 'Galvanized steel',
         'brand': {'@type': 'Brand', 'name': COMPANY['name']},
         'manufacturer': {'@id': f'{BASE_URL}/#organization'},
-        'url': f'{BASE_URL}/upvc-steel-reinforcement.html',
+        'url': f'{BASE_URL}/products.html#reinforcement',
         'additionalProperty': [
             {'@type': 'PropertyValue', 'name': name, 'value': value}
             for name, value in properties
@@ -237,11 +236,6 @@ def page_schema(filename, title, description, canonical, image, locale='en'):
             items.append({'@type': 'ListItem', 'position': 2, 'name': COPY[locale]['nav-news'],
                           'item': f'{BASE_URL}/{route_for("news", locale)}'})
             items.append({'@type': 'ListItem', 'position': 3, 'name': EVENT_PAGES[filename]['name'], 'item': canonical})
-        elif filename == 'upvc-reinforcement':
-            items.append({'@type': 'ListItem', 'position': 2, 'name': COPY[locale]['nav-products'],
-                          'item': f'{BASE_URL}/{route_for("products", locale)}'})
-            items.append({'@type': 'ListItem', 'position': 3, 'name': COPY[locale]['p1-name'],
-                          'item': canonical})
         else:
             labels = {'about': 'nav-about', 'products': 'nav-products', 'news': 'nav-news',
                       'contact': 'nav-contact'}
@@ -250,13 +244,12 @@ def page_schema(filename, title, description, canonical, image, locale='en'):
         graph.append({'@type': 'BreadcrumbList', '@id': f'{canonical}#breadcrumb', 'itemListElement': items})
     if filename == 'products':
         catalogue_url = f'{BASE_URL}/{route_for("products", locale)}'
-        entries = [('p1-name', f'{BASE_URL}/{route_for("upvc-reinforcement", locale)}'),
+        entries = [('p1-name', f'{catalogue_url}#reinforcement'),
                    ('p2-name', f'{catalogue_url}#drywall'), ('p3-name', f'{catalogue_url}#custom')]
         graph.append({'@type': 'ItemList', 'itemListElement': [
             {'@type': 'ListItem', 'position': position, 'name': COPY[locale][key], 'url': url}
             for position, (key, url) in enumerate(entries, 1)
         ]})
-    if filename == 'upvc-reinforcement':
         graph.append(product_schema())
     return {'@context': 'https://schema.org', '@graph': graph}
 
@@ -272,11 +265,6 @@ def event_meta(filename):
     }
 
 
-PAGE_META.update({
-    'upvc-reinforcement': {'title': GEO_COPY['en']['geo_upvc_title'] + ' | Pioneer Metal',
-                           'description': GEO_COPY['en']['geo_upvc_intro'], 'image': 'resources/Products_01.jpg'},
-})
-
 for filename, (page, title) in PAGES.items():
     meta = PAGE_META.get(filename) or event_meta(filename)
     title = meta['title']
@@ -288,7 +276,6 @@ for filename, (page, title) in PAGES.items():
     header = (ROOT / 'site/header.html').read_text(encoding='utf-8')
     header = header.replace(f'data-page="{page}"', f'data-page="{page}" aria-current="page"')
     content = detail(EVENT_PAGES[filename]) if filename in EVENT_PAGES else (ROOT / f'site/pages/{filename}.html').read_text(encoding='utf-8')
-    content = content.replace('{{reinforcement_sections}}', (ROOT / 'site/partials/regular-sections.html').read_text(encoding='utf-8'))
     for shape in ('C', 'U', 'Tube'):
         content = content.replace('{{spec_rows:' + shape + '}}', spec_rows(SPECS, shape))
     content = content.replace('{{event_news}}', '\n'.join(story(event) for event in sorted(EVENTS, key=lambda event: datetime.fromisoformat(event['startsAt']), reverse=True)))
@@ -374,9 +361,6 @@ for filename, (page, title) in PAGES.items():
         if locale != 'en':
             if filename in GEO_META[locale]:
                 localized_title, localized_description = GEO_META[locale][filename]
-            elif filename == 'upvc-reinforcement':
-                localized_title = COPY[locale]['geo_upvc_title'] + ' | Pioneer Metal'
-                localized_description = COPY[locale]['geo_upvc_intro']
             else:
                 event = EVENT_PAGES[filename]
                 localized_title = event['name'] + ' | Pioneer Metal'
@@ -386,8 +370,7 @@ for filename, (page, title) in PAGES.items():
             localized = localized_event_dates(localized, EVENTS, locale)
         local_canonical = f'{BASE_URL}/{route_for(filename, locale)}'
         localized = localized.replace('<html lang="en" data-site-locale="en">',
-                                      f'<html lang="{locale}" data-site-locale="{locale}"'
-                                      + (' data-static-only' if filename == 'upvc-reinforcement' else '') + '>')
+                                      f'<html lang="{locale}" data-site-locale="{locale}">')
         localized = localized.replace(f'<title>{escape(title)}</title>', f'<title>{escape(localized_title)}</title>')
         for old, new in ((description, localized_description), (title, localized_title), (canonical, local_canonical)):
             # Replace head metadata only, leaving page copy and structured data intact.
@@ -404,11 +387,6 @@ for filename, (page, title) in PAGES.items():
                                     for lang in LOCALES)
         alternate_links += f'\n    <link rel="alternate" hreflang="x-default" href="{canonical}">'
         localized = localized.replace('</head>', alternate_links + '\n</head>')
-        if filename == 'upvc-reinforcement':
-            def static_options(match):
-                return re.sub(r'<option value="(?!en"|es"|pt")[a-z]+"[^>]*>[\s\S]*?</option>', '', match[0])
-            localized = re.sub(r'<select\b[^>]*id="language"[^>]*>[\s\S]*?</select>',
-                               static_options, localized)
         prefix = root_prefix(filename, locale)
         locale_links = ' '.join(f'<a href="{prefix}{route_for(filename, lang) or "./"}" hreflang="{lang}" lang="{lang}"'
                                 + (' aria-current="true"' if lang == locale else '') + f'>{label}</a>'
