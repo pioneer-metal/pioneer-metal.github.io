@@ -8,8 +8,10 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 HOST = "https://pioneer-metal.github.io"
-ROUTES = ("", "about.html", "products.html", "news.html", "contact.html")
-LOCALES = ("en", "es", "pt")
+EVENTS = json.loads((ROOT / "site/events.json").read_text(encoding="utf-8"))
+ROUTES = ("", "about.html", "products.html", "news.html", "contact.html",
+          *(f"event-{event['id']}.html" for event in EVENTS))
+LOCALES = tuple(json.loads((ROOT / "site/strings.json").read_text(encoding="utf-8")))
 
 
 def route_path(route, locale):
@@ -61,6 +63,33 @@ def page_at(path):
 
 
 class GeoPagesTest(unittest.TestCase):
+    def test_localization_sources_cover_every_language(self):
+        def load(name):
+            return json.loads((ROOT / "site" / name).read_text(encoding="utf-8"))
+
+        strings = load("strings.json")
+        extra = load("geo-additional.json")
+        geo_copy = load("geo-strings.json")
+        meta = {**load("geo-meta.json"), **{lang: data["meta"] for lang, data in extra.items()}}
+        attributes = load("geo-attributes.json")
+        required = set(strings["en"]) | set(geo_copy["en"])
+        for locale in LOCALES:
+            copy = {**strings[locale], **geo_copy.get(locale, {}), **extra.get(locale, {}).get("copy", {})}
+            self.assertTrue(required <= set(copy), (locale, required - set(copy)))
+            if locale != "en":
+                self.assertTrue({"index", "about", "products", "news", "contact"} <= set(meta[locale]))
+                self.assertTrue(all(locale in values for values in attributes.values()), locale)
+
+    def test_header_languages_have_static_routes_without_footer_switcher(self):
+        for route in ROUTES:
+            for locale in LOCALES:
+                page = page_at(file_for(route_path(route, locale)))
+                self.assertEqual(page.selects["language"], list(LOCALES))
+                self.assertFalse(any("geo-languages" in a.get("class", "").split() for a in page.attrs("nav")))
+                self.assertEqual(page.attrs("html")[0]["dir"], "rtl" if locale == "ar" else "ltr")
+                selected = [a["value"] for a in page.attrs("option") if "selected" in a and "value" in a]
+                self.assertIn(locale, selected)
+
     def test_localized_routes_are_reciprocal_and_self_canonical(self):
         for route in ROUTES:
             for locale in LOCALES:
@@ -116,9 +145,6 @@ class GeoPagesTest(unittest.TestCase):
 
     def test_local_links_and_fragments_resolve(self):
         paths = [file_for(route_path(route, locale)) for route in ROUTES for locale in LOCALES]
-        paths.extend(ROOT.glob("event-*.html"))
-        paths.extend((ROOT / "es").glob("event-*.html"))
-        paths.extend((ROOT / "pt").glob("event-*.html"))
         for path in paths:
             page = page_at(path)
             for tag, attrs in page.tags:

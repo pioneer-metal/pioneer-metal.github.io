@@ -8,7 +8,7 @@ import json
 import re
 
 from event_pages import story, detail, event_path
-from geo_pages import (LOCALES, route_for, output_for, root_prefix, translate_markup, translate_attributes,
+from geo_pages import (LOCALES, OG_LOCALES, route_for, output_for, translate_markup, translate_attributes,
                        localized_event_dates, relative_links, spec_rows)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -34,10 +34,14 @@ PAGES.update({name: ('news', event['name']) for name, event in EVENT_PAGES.items
 COPY = json.loads((ROOT / 'site/strings.json').read_text(encoding='utf-8'))
 GEO_COPY = json.loads((ROOT / 'site/geo-strings.json').read_text(encoding='utf-8'))
 GEO_META = json.loads((ROOT / 'site/geo-meta.json').read_text(encoding='utf-8'))
+ADDITIONAL = json.loads((ROOT / 'site/geo-additional.json').read_text(encoding='utf-8'))
 GEO_ATTRIBUTES = json.loads((ROOT / 'site/geo-attributes.json').read_text(encoding='utf-8'))
 SPECS = json.loads((ROOT / 'site/reinforcement.json').read_text(encoding='utf-8'))
 for locale, copy in GEO_COPY.items():
     COPY[locale].update(copy)
+for locale, data in ADDITIONAL.items():
+    COPY[locale].update(data['copy'])
+    GEO_META[locale] = data['meta']
 (ROOT / 'events.js').write_text(
     '/* Generated from site/events.json. */\nconst siteEvents = '
     + json.dumps(EVENTS, ensure_ascii=False, indent=2) + ';\n',
@@ -169,7 +173,7 @@ def website_schema():
         'url': f'{BASE_URL}/',
         'name': COMPANY['name'],
         'alternateName': COMPANY['short_name'],
-        'inLanguage': 'en',
+        'inLanguage': list(LOCALES),
         'publisher': {'@id': f'{BASE_URL}/#organization'},
     }
 
@@ -369,8 +373,11 @@ for filename, (page, title) in PAGES.items():
             localized = translate_attributes(localized, GEO_ATTRIBUTES, locale)
             localized = localized_event_dates(localized, EVENTS, locale)
         local_canonical = f'{BASE_URL}/{route_for(filename, locale)}'
+        direction = 'rtl' if locale == 'ar' else 'ltr'
         localized = localized.replace('<html lang="en" data-site-locale="en">',
-                                      f'<html lang="{locale}" data-site-locale="{locale}">')
+                                      f'<html lang="{locale}" data-site-locale="{locale}" dir="{direction}">')
+        localized = localized.replace(f'<option value="{locale}" lang="{locale}">',
+                                      f'<option value="{locale}" lang="{locale}" selected>')
         localized = localized.replace(f'<title>{escape(title)}</title>', f'<title>{escape(localized_title)}</title>')
         for old, new in ((description, localized_description), (title, localized_title), (canonical, local_canonical)):
             # Replace head metadata only, leaving page copy and structured data intact.
@@ -378,7 +385,7 @@ for filename, (page, title) in PAGES.items():
             head = head.replace(f'content="{escape(old, quote=True)}"', f'content="{escape(new, quote=True)}"')
             head = head.replace(f'href="{escape(old, quote=True)}"', f'href="{escape(new, quote=True)}"')
             localized = head + '</head>' + rest
-        localized = localized.replace('content="en_US"', f'content="{dict(en="en_US", es="es_ES", pt="pt_BR")[locale]}"')
+        localized = localized.replace('content="en_US"', f'content="{OG_LOCALES[locale]}"')
         local_schema = page_schema(filename, localized_title, localized_description, local_canonical, image, locale)
         localized = re.sub(r'(<script type="application/ld\+json">).*?(</script>)',
                            lambda m: m[1] + json.dumps(local_schema, ensure_ascii=False, separators=(',', ':')) + m[2],
@@ -387,15 +394,7 @@ for filename, (page, title) in PAGES.items():
                                     for lang in LOCALES)
         alternate_links += f'\n    <link rel="alternate" hreflang="x-default" href="{canonical}">'
         localized = localized.replace('</head>', alternate_links + '\n</head>')
-        prefix = root_prefix(filename, locale)
-        locale_links = ' '.join(f'<a href="{prefix}{route_for(filename, lang) or "./"}" hreflang="{lang}" lang="{lang}"'
-                                + (' aria-current="true"' if lang == locale else '') + f'>{label}</a>'
-                                for lang, label in [('en', 'English'), ('es', 'Español'), ('pt', 'Português')])
         localized = relative_links(localized, filename, locale, PAGES)
-        localized = localized.replace('<a data-i18n="back_top" href="#top">',
-                                      '<nav class="geo-languages" aria-label="'
-                                      + escape(COPY[locale]['geo_languages']) + '">' + locale_links + '</nav>'
-                                      + '<a data-i18n="back_top" href="#top">')
         localized = re.sub(r'[ \t]+(?=\n)', '', localized)
         output = output_for(ROOT, filename, locale)
         output.parent.mkdir(parents=True, exist_ok=True)

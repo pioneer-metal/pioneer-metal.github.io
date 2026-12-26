@@ -434,6 +434,3 @@ html:not(.enhanced) .home .monument-hero { min-height: calc(100svh - 88px - var(
 .footer-legal-name { margin: 16px 0 0; color: var(--deep-muted); font-size: var(--step-small); max-width: none; }
 
 .footer-legal { flex-wrap: wrap; }
-.geo-languages { display: flex; flex-wrap: wrap; gap: 16px; }
-.geo-languages a:hover { color: var(--deep-muted); }
-.geo-languages [aria-current] { font-weight: 600; }

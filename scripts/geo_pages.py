@@ -5,7 +5,9 @@ from pathlib import PurePosixPath
 import re
 from urllib.parse import urlsplit, urlunsplit
 
-LOCALES = ("en", "es", "pt")
+LOCALES = ("en", "es", "pt", "ru", "ja", "ko", "ar", "fr", "sq", "sr")
+OG_LOCALES = dict(en="en_US", es="es_ES", pt="pt_BR", ru="ru_RU", ja="ja_JP",
+                  ko="ko_KR", ar="ar_SA", fr="fr_FR", sq="sq_AL", sr="sr_RS")
 ROUTES = {
     "index": "",
 }
@@ -47,12 +49,29 @@ def localized_event_dates(html, events, locale):
                "agosto", "septiembre", "octubre", "noviembre", "diciembre"),
         "pt": ("janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho",
                "agosto", "setembro", "outubro", "novembro", "dezembro"),
+        "ru": "января февраля марта апреля мая июня июля августа сентября октября ноября декабря".split(),
+        "ja": [f"{month}月" for month in range(1, 13)],
+        "ko": [f"{month}월" for month in range(1, 13)],
+        "ar": "يناير فبراير مارس أبريل مايو يونيو يوليو أغسطس سبتمبر أكتوبر نوفمبر ديسمبر".split(),
+        "fr": "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split(),
+        "sq": "janar shkurt mars prill maj qershor korrik gusht shtator tetor nëntor dhjetor".split(),
+        "sr": "јануара фебруара марта априла маја јуна јула августа септембра октобра новембра децембра".split(),
     }[locale]
     by_id = {event["id"]: event for event in events}
 
     def replace(match):
         event = by_id[match[2]]
         start, end = (datetime.fromisoformat(event[key]) for key in ("startsAt", "endsAt"))
+        if locale not in ("es", "pt"):
+            def date_label(date):
+                month = months[date.month - 1]
+                if locale == "ja":
+                    return f"{date.year}年{month}{date.day}日"
+                if locale == "ko":
+                    return f"{date.year}년 {month} {date.day}일"
+                return f"{date.day} {month} {date.year}"
+
+            return match[1] + f"{date_label(start)} – {date_label(end)}</time>"
         first = f"{start.day} de {months[start.month - 1]}"
         last = f"{end.day} de {months[end.month - 1]} de {end.year}"
         label = f"{start.day}–{last}" if (start.month, start.year) == (end.month, end.year) else f"{first} de {start.year} – {last}"

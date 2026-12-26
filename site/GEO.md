@@ -15,9 +15,9 @@ python3 scripts/build_site.py
 python3 -m unittest discover -s tests
 ```
 
-The build generates English, Spanish (`/es/`), and Portuguese (`/pt/`) pages with self-canonicals, reciprocal language links, and sitemap entries. Edit page fragments in `site/pages/`, existing translations in `site/strings.json`, and new search copy in `site/geo-strings.json`. Search metadata and accessibility translations live in `site/geo-meta.json` and `site/geo-attributes.json`. Commit the generated HTML, JavaScript, and crawler files with their sources.
+The build generates English at the root and localized pages under `/es/`, `/pt/`, `/ru/`, `/ja/`, `/ko/`, `/ar/`, `/fr/`, `/sq/`, and `/sr/`. Each page has a self-canonical, reciprocal language links, and a sitemap entry. The header selector opens the corresponding page and preserves its query and fragment. Edit page fragments in `site/pages/` and existing translations in `site/strings.json`. Search copy and metadata live in `site/geo-strings.json`, `site/geo-meta.json`, and `site/geo-additional.json`. Accessibility translations live in `site/geo-attributes.json`. Commit generated files with their sources.
 
-Spanish and Portuguese copy starts from the existing translations and new draft text. Ask a native speaker or sales to review technical terms and metadata before release. The other seven languages remain available through the existing JavaScript switcher on legacy pages.
+Localized copy includes existing translations and new draft text. Ask native speakers or sales to review technical terms and metadata before release. Arabic pages use right-to-left text direction. The language options in `site/header.html`, `site/strings.json`, and `scripts/geo_pages.py` must stay in sync.
 
 ## Inquiry events
 

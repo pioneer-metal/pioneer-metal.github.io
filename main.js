@@ -5,8 +5,7 @@
     const siteRoot = new URL('.', document.currentScript.src);
     const siteUrl = path => new URL(path, siteRoot).href;
     const staticLocale = root.dataset.siteLocale || 'en';
-    const staticLocales = ['en', 'es', 'pt'];
-    const legacyLocales = ['ru', 'ja', 'ko', 'ar', 'fr', 'sq', 'sr'];
+    const staticLocales = Object.keys(i18nData);
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const assetRoot = 'https://raw.githubusercontent.com/pioneer-metal/pioneer-metal.github.io/refs/heads/main/resources/';
     const storage = {
@@ -15,10 +14,7 @@
     };
 
     const requestedLanguage = new URLSearchParams(location.search).get('lang');
-    const savedLanguage = storage.get('preferred-lang');
-    let currentLanguage = staticLocale === 'en'
-        ? [requestedLanguage, savedLanguage].find(lang => legacyLocales.includes(lang)) || 'en'
-        : staticLocale;
+    let currentLanguage = staticLocale;
     const profiles = {
         reinforcement: { image: 'Products_01.jpg', title: 'p1-name', description: 'p1-desc' },
         drywall: { image: 'Products_02.jpeg', title: 'p2-name', description: 'p2-desc' },
@@ -124,23 +120,13 @@
         document.dispatchEvent(new Event('site:languagechange'));
     }
     function selectLanguage(language) {
-        if (staticLocales.includes(language) && language !== staticLocale) {
+        if (!staticLocales.includes(language)) return;
+        if (language !== staticLocale) {
             const alternate = document.querySelector(`link[rel="alternate"][hreflang="${language}"]`);
-            if (alternate) {
-                const target = new URL(new URL(alternate.href).pathname.slice(1), siteRoot);
-                target.search = location.search;
-                target.searchParams.delete('lang');
-                target.hash = location.hash;
-                storage.set('preferred-lang', language);
-                location.assign(target.href);
-                return;
-            }
-        }
-        if (staticLocale !== 'en' && legacyLocales.includes(language)) {
-            const alternate = document.querySelector('link[rel="alternate"][hreflang="en"]');
+            if (!alternate) return;
             const target = new URL(new URL(alternate.href).pathname.slice(1), siteRoot);
             target.search = location.search;
-            target.searchParams.set('lang', language);
+            target.searchParams.delete('lang');
             target.hash = location.hash;
             storage.set('preferred-lang', language);
             location.assign(target.href);
@@ -149,9 +135,8 @@
         setLanguage(language);
     }
     document.querySelector('#language')?.addEventListener('change', event => selectLanguage(event.target.value));
-    document.querySelectorAll('.geo-languages a[hreflang]').forEach(link => {
-        link.addEventListener('click', () => storage.set('preferred-lang', link.hreflang));
-    });
+    // Redirect links saved before dedicated language pages were introduced.
+    if (staticLocales.includes(requestedLanguage) && requestedLanguage !== staticLocale) selectLanguage(requestedLanguage);
     document.querySelectorAll('[data-profile]').forEach(option => {
         option.addEventListener('click', event => {
             if (!profiles[option.dataset.profile]) return;
