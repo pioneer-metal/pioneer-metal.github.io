@@ -1,0 +1,11 @@
+ts	phase	decision	why	evidence	result
+2026-12-26T21:36:00Z	frame	Keep the existing crawl files and entity markup	The audit predates changes already present	scripts/build_site.py	confirmed in source
+2026-12-26T21:36:00Z	frame	Use the existing catalogue for one substantive reinforcement page	Separate shape pages lack distinct approved content	site/pages/products.html	planned
+2026-12-26T13:08:11Z	audit	Correct the timestamps on the first two rows	Those rows used an incorrect future timestamp; their decisions and evidence remain valid	.audit/geo.tsv	prior timestamps superseded
+2026-12-26T13:08:11Z	implementation	Publish one reinforcement page and three static languages	The catalogue supports shared dimensions and the existing site provides translation drafts	2b160ea	route tests pass
+2026-12-26T13:08:11Z	verification	Check production responses and local rendering	Confirm current delivery and inspect the new layouts	site/GEO.md	HTTP checks and screenshots complete
+2026-12-26T13:08:11Z	measurement	Provide empty private record templates and a fixed question bank	No actual search or inquiry results were supplied	site/geo/queries.csv	report tests pass
+2026-12-26T13:12:26+00:00	review	Separate reports by UTC week or month	The independent review found that lifetime totals hid changes over time	scripts/geo_report.py	period tests pass
+2026-12-26T13:12:26+00:00	implementation	Add a visible category to the homepage heading	The brand heading alone did not identify the product category	e2724b6	desktop and mobile reviewed
+2026-12-26T13:12:26+00:00	verification	Keep the design gate off for this existing site	No design build was active; screenshots and copy lint ran separately	site/GEO.md	GATE: OFF (no build active)
+2026-12-26T13:12:26+00:00	release	Keep deployment and console work pending	No remote push was authorized and sales approval is outstanding	site/GEO.md	local changes only
