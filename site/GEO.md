@@ -2,9 +2,9 @@
 
 ## Published content
 
-The static build keeps `products.html` and its existing anchors available. The catalogue is at `/products.html` and the reinforcement detail page is at `/upvc-steel-reinforcement.html`. C, U, and tube ranges share one page because the catalogue does not support separate, substantial descriptions for each shape.
+The catalogue is at `/products.html`. Steel reinforcement, drywall and ceiling, and custom fabrication use the `#reinforcement`, `#drywall`, and `#custom` anchors. The reinforcement section includes C, U, and tube ranges, diagrams, and quotation guidance.
 
-Edit `site/reinforcement.json` for catalogue ranges. Both pages share `site/partials/regular-sections.html` for the section selector and diagrams. The catalogue, detail page, and product JSON-LD use these values. Check changes against page 3 of `resources/Pioneer_2025_ReinforcementSteel.pdf` and obtain factory approval before publishing new claims. Confirm combinations of dimensions, grade, and standard for each order.
+Edit `site/reinforcement.json` for catalogue ranges. The product tables and JSON-LD use these values. Check changes against page 3 of `resources/Pioneer_2025_ReinforcementSteel.pdf` and obtain factory approval before publishing new claims. Confirm combinations of dimensions, grade, and standard for each order.
 
 ## Build and languages
 
@@ -17,7 +17,7 @@ python3 -m unittest discover -s tests
 
 The build generates English, Spanish (`/es/`), and Portuguese (`/pt/`) pages with self-canonicals, reciprocal language links, and sitemap entries. Edit page fragments in `site/pages/`, existing translations in `site/strings.json`, and new search copy in `site/geo-strings.json`. Search metadata and accessibility translations live in `site/geo-meta.json` and `site/geo-attributes.json`. Commit the generated HTML, JavaScript, and crawler files with their sources.
 
-Spanish and Portuguese copy starts from the existing translations and new draft text. Ask a native speaker or sales to review technical terms and metadata before release. The other seven languages remain available through the existing JavaScript switcher on legacy pages. The reinforcement detail page offers the three static languages only.
+Spanish and Portuguese copy starts from the existing translations and new draft text. Ask a native speaker or sales to review technical terms and metadata before release. The other seven languages remain available through the existing JavaScript switcher on legacy pages.
 
 ## Inquiry events
 
@@ -31,7 +31,7 @@ The quotation links dispatch `site:inquiry` with `action: "click"` and a product
 - Verify ownership in Google Search Console and Bing Webmaster Tools, submit the sitemap, and inspect the homepage and product URL. Record the date and any indexing issues.
 - Keep search and AI observations separate from qualified inquiries. Indexing and recommendations are outside the site's control.
 
-On 2026-12-26, the public homepage, `robots.txt`, `sitemap.xml`, `products.html`, `about.html`, and `contact.html` returned HTTP 200. A nonexistent path returned 404. The new routes have not been deployed. Console ownership, indexing, and analytics were not checked.
+On 2026-12-26, the public homepage, `robots.txt`, `sitemap.xml`, `products.html`, `about.html`, and `contact.html` returned HTTP 200. A nonexistent path returned 404. These observations predate the catalogue consolidation. Console ownership, indexing, and analytics were not checked.
 
 For a rollback, revert the affected commits in reverse order with `git revert <commit>`. Review the generated files and run the build and tests again before an approved deployment.
 
