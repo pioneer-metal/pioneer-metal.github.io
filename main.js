@@ -2,6 +2,11 @@
 (() => {
     'use strict';
     const root = document.documentElement;
+    const siteRoot = new URL('.', document.currentScript.src);
+    const siteUrl = path => new URL(path, siteRoot).href;
+    const staticLocale = root.dataset.siteLocale || 'en';
+    const staticLocales = ['en', 'es', 'pt'];
+    const legacyLocales = ['ru', 'ja', 'ko', 'ar', 'fr', 'sq', 'sr'];
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const assetRoot = 'https://raw.githubusercontent.com/pioneer-metal/pioneer-metal.github.io/refs/heads/main/resources/';
     const storage = {
@@ -9,7 +14,11 @@
         set(key, value) { try { localStorage.setItem(key, value); } catch { /* Preferences remain valid for this page. */ } }
     };
 
-    let currentLanguage = storage.get('preferred-lang') || 'en';
+    const requestedLanguage = new URLSearchParams(location.search).get('lang');
+    const savedLanguage = storage.get('preferred-lang');
+    let currentLanguage = staticLocale === 'en' && !root.hasAttribute('data-static-only')
+        ? [requestedLanguage, savedLanguage].find(lang => legacyLocales.includes(lang)) || 'en'
+        : staticLocale;
     const profiles = {
         reinforcement: { image: 'Products_01.jpg', title: 'p1-name', description: 'p1-desc' },
         drywall: { image: 'Products_02.jpeg', title: 'p2-name', description: 'p2-desc' },
@@ -46,9 +55,9 @@
         if (changeImage) {
             const requestedProfile = selectedProfile;
             const pending = new Image();
-            const local = `resources/${profile.image}`;
+            const local = siteUrl(`resources/${profile.image}`);
             const original = assetRoot + profile.image;
-            const optimized = `resources/optimized/${profile.image}.webp`;
+            const optimized = siteUrl(`resources/optimized/${profile.image}.webp`);
             let candidate = optimized;
             pending.onload = () => {
                 if (selectedProfile !== requestedProfile) return;
@@ -87,7 +96,10 @@
         const description = selector.querySelector('[data-profile-description]');
         description.dataset.i18n = profile.description;
         setCopy(description, translate(profile.description));
-        selector.querySelector('[data-profile-destination]').href = `products.html#${selectedProfile}`;
+        const destination = selectedProfile === 'reinforcement'
+            ? 'products/upvc-steel-reinforcement/' : `products.html#${selectedProfile}`;
+        const localePrefix = staticLocales.includes(staticLocale) && staticLocale !== 'en' ? `${staticLocale}/` : '';
+        selector.querySelector('[data-profile-destination]').href = siteUrl(localePrefix + destination);
         selector.querySelectorAll('[data-profile]').forEach(option => {
             const active = option.dataset.profile === selectedProfile;
             option.classList.toggle('is-active', active);
@@ -112,7 +124,32 @@
         updateMenuLabel();
         document.dispatchEvent(new Event('site:languagechange'));
     }
-    document.querySelector('#language')?.addEventListener('change', event => setLanguage(event.target.value));
+    function selectLanguage(language) {
+        if (staticLocales.includes(language) && language !== staticLocale) {
+            const alternate = document.querySelector(`link[rel="alternate"][hreflang="${language}"]`);
+            if (alternate) {
+                const target = new URL(new URL(alternate.href).pathname.slice(1), siteRoot);
+                target.search = location.search;
+                target.searchParams.delete('lang');
+                target.hash = location.hash;
+                storage.set('preferred-lang', language);
+                location.assign(target.href);
+                return;
+            }
+        }
+        if (staticLocale !== 'en' && legacyLocales.includes(language)) {
+            const alternate = document.querySelector('link[rel="alternate"][hreflang="en"]');
+            const target = new URL(new URL(alternate.href).pathname.slice(1), siteRoot);
+            target.search = location.search;
+            target.searchParams.set('lang', language);
+            target.hash = location.hash;
+            storage.set('preferred-lang', language);
+            location.assign(target.href);
+            return;
+        }
+        setLanguage(language);
+    }
+    document.querySelector('#language')?.addEventListener('change', event => selectLanguage(event.target.value));
     document.querySelectorAll('[data-profile]').forEach(option => {
         option.addEventListener('click', event => {
             if (!profiles[option.dataset.profile]) return;
@@ -199,6 +236,11 @@
     }
 
     const form = document.querySelector('#contactForm');
+    document.querySelectorAll('[data-inquiry]').forEach(link => {
+        link.addEventListener('click', () => document.dispatchEvent(new CustomEvent('site:inquiry', {
+            detail: { action: 'click', context: link.dataset.inquiry }
+        })));
+    });
     if (form) {
         const query = new URLSearchParams(location.search);
         const requestedProduct = query.get('product');
@@ -214,6 +256,9 @@
             const message = form.querySelector('#formMsg').value.trim();
             const subject = query.get('subject') || `Pioneer Metal inquiry${product ? `: ${product}` : ''}`;
             const body = `Name: ${name}\nEmail: ${email}\nProduct: ${product || 'Not specified'}\n\n${message}`;
+            document.dispatchEvent(new CustomEvent('site:inquiry', {
+                detail: { action: 'email-draft', context: product || 'unspecified' }
+            }));
             location.href = `mailto:pioneermetal@163.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
             form.querySelector('.form-status').textContent = copy('form_status');
         });

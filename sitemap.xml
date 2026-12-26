@@ -1,9 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://pioneer-metal.github.io/</loc></url>
+  <url><loc>https://pioneer-metal.github.io/es/</loc></url>
+  <url><loc>https://pioneer-metal.github.io/pt/</loc></url>
   <url><loc>https://pioneer-metal.github.io/about.html</loc></url>
+  <url><loc>https://pioneer-metal.github.io/es/about.html</loc></url>
+  <url><loc>https://pioneer-metal.github.io/pt/about.html</loc></url>
   <url><loc>https://pioneer-metal.github.io/products.html</loc></url>
+  <url><loc>https://pioneer-metal.github.io/es/products.html</loc></url>
+  <url><loc>https://pioneer-metal.github.io/pt/products.html</loc></url>
   <url><loc>https://pioneer-metal.github.io/news.html</loc></url>
+  <url><loc>https://pioneer-metal.github.io/es/news.html</loc></url>
+  <url><loc>https://pioneer-metal.github.io/pt/news.html</loc></url>
   <url><loc>https://pioneer-metal.github.io/contact.html</loc></url>
+  <url><loc>https://pioneer-metal.github.io/es/contact.html</loc></url>
+  <url><loc>https://pioneer-metal.github.io/pt/contact.html</loc></url>
+  <url><loc>https://pioneer-metal.github.io/products/</loc></url>
+  <url><loc>https://pioneer-metal.github.io/es/products/</loc></url>
+  <url><loc>https://pioneer-metal.github.io/pt/products/</loc></url>
+  <url><loc>https://pioneer-metal.github.io/products/upvc-steel-reinforcement/</loc></url>
+  <url><loc>https://pioneer-metal.github.io/es/products/upvc-steel-reinforcement/</loc></url>
+  <url><loc>https://pioneer-metal.github.io/pt/products/upvc-steel-reinforcement/</loc></url>
   <url><loc>https://pioneer-metal.github.io/event-eurasia-window-fair-2026.html</loc></url>
+  <url><loc>https://pioneer-metal.github.io/es/event-eurasia-window-fair-2026.html</loc></url>
+  <url><loc>https://pioneer-metal.github.io/pt/event-eurasia-window-fair-2026.html</loc></url>
 </urlset>

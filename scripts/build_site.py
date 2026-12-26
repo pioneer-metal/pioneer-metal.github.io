@@ -8,6 +8,8 @@ import json
 import re
 
 from event_pages import story, detail, event_path
+from geo_pages import (LOCALES, route_for, output_for, root_prefix, translate_markup, translate_attributes,
+                       localized_event_dates, relative_links, spec_rows, comparison_table)
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE_URL = 'https://pioneer-metal.github.io'
@@ -17,6 +19,8 @@ PAGES = {'index': ('home', 'Steel profiles, formed at Pioneer'),
          'products': ('products', 'Steel profiles and custom fabrication'),
          'news': ('news', 'Global exhibitions'),
          'contact': ('contact', 'Start a conversation')}
+PAGES.update({'product-hub': ('products', 'Steel profiles'),
+              'upvc-reinforcement': ('products', 'Galvanized steel reinforcement')})
 EVENTS = json.loads((ROOT / 'site/events.json').read_text(encoding='utf-8'))
 seen_event_ids = set()
 for event in EVENTS:
@@ -30,6 +34,12 @@ EVENT_PAGES = {event_path(event).removesuffix('.html'): event for event in EVENT
 PAGES.update({name: ('news', event['name']) for name, event in EVENT_PAGES.items()})
 
 COPY = json.loads((ROOT / 'site/strings.json').read_text(encoding='utf-8'))
+GEO_COPY = json.loads((ROOT / 'site/geo-strings.json').read_text(encoding='utf-8'))
+GEO_META = json.loads((ROOT / 'site/geo-meta.json').read_text(encoding='utf-8'))
+GEO_ATTRIBUTES = json.loads((ROOT / 'site/geo-attributes.json').read_text(encoding='utf-8'))
+SPECS = json.loads((ROOT / 'site/reinforcement.json').read_text(encoding='utf-8'))
+for locale, copy in GEO_COPY.items():
+    COPY[locale].update(copy)
 (ROOT / 'events.js').write_text(
     '/* Generated from site/events.json. */\nconst siteEvents = '
     + json.dumps(EVENTS, ensure_ascii=False, indent=2) + ';\n',
@@ -116,7 +126,7 @@ def organization_schema():
         'legalName': COMPANY['legal_name'],
         'alternateName': [COMPANY['short_name'], 'Pioneer Metal Products Factory', COMPANY['chinese_name']],
         'url': f'{BASE_URL}/',
-        'logo': f'{BASE_URL}/resources/logo.png',
+        'logo': f'{BASE_URL}/resources/Logo.png',
         'image': f'{BASE_URL}/resources/Home_03.jpg',
         'description': (
             'Chinese manufacturer of cold-rolled steel sections, including reinforcement steel '
@@ -168,21 +178,18 @@ def website_schema():
 
 def product_schema():
     properties = [
-        ('Thickness', '0.7–2.0 mm'),
-        ('Material grades', 'DX51D, Q235, Q195'),
+        ('Thickness', SPECS['common']['thickness']),
+        ('Material grades', SPECS['common']['grades']),
         ('Profile shapes', 'C, U, Tube'),
-        ('Standard', 'EN 10346'),
-        ('C section width', '15–80 mm'),
-        ('C section height', '10–70 mm'),
-        ('C section return', '6–18 mm'),
-        ('U section width', '10–80 mm'),
-        ('U section height', '6–60 mm'),
-        ('Tube section width', '10–80 mm'),
-        ('Tube section height', '6–60 mm'),
+        ('Standard', SPECS['common']['standard']),
     ]
+    properties.extend(
+        (f'{shape} section {key}', value)
+        for shape in ('C', 'U', 'Tube') for key, value in SPECS[shape].items()
+    )
     return {
         '@type': 'Product',
-        '@id': f'{BASE_URL}/products.html#product',
+        '@id': f'{BASE_URL}/products/upvc-steel-reinforcement/#product',
         'name': 'uPVC Window Reinforcement Steel',
         'alternateName': [
             'Reinforcement steel for uPVC windows and doors',
@@ -199,7 +206,7 @@ def product_schema():
         'material': 'Galvanized steel',
         'brand': {'@type': 'Brand', 'name': COMPANY['name']},
         'manufacturer': {'@id': f'{BASE_URL}/#organization'},
-        'url': f'{BASE_URL}/products.html#reinforcement',
+        'url': f'{BASE_URL}/products/upvc-steel-reinforcement/',
         'additionalProperty': [
             {'@type': 'PropertyValue', 'name': name, 'value': value}
             for name, value in properties
@@ -207,7 +214,7 @@ def product_schema():
     }
 
 
-def page_schema(filename, title, description, canonical, image):
+def page_schema(filename, title, description, canonical, image, locale='en'):
     page_type = 'ContactPage' if filename == 'contact' else 'AboutPage' if filename == 'about' else 'CollectionPage' if filename == 'news' else 'WebPage'
     graph = [
         organization_schema(),
@@ -218,22 +225,31 @@ def page_schema(filename, title, description, canonical, image):
             'url': canonical,
             'name': title,
             'description': description,
-            'inLanguage': 'en',
+            'inLanguage': locale,
             'isPartOf': {'@id': f'{BASE_URL}/#website'},
             'about': {'@id': f'{BASE_URL}/#organization'},
             'primaryImageOfPage': {'@type': 'ImageObject', 'url': image},
         },
     ]
     if filename != 'index':
-        items = [{'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': f'{BASE_URL}/'}]
+        items = [{'@type': 'ListItem', 'position': 1, 'name': COPY[locale]['geo_breadcrumb_home'],
+                  'item': f'{BASE_URL}/{route_for("index", locale)}'}]
         if filename in EVENT_PAGES:
-            items.append({'@type': 'ListItem', 'position': 2, 'name': 'News', 'item': f'{BASE_URL}/news.html'})
+            items.append({'@type': 'ListItem', 'position': 2, 'name': COPY[locale]['nav-news'],
+                          'item': f'{BASE_URL}/{route_for("news", locale)}'})
             items.append({'@type': 'ListItem', 'position': 3, 'name': EVENT_PAGES[filename]['name'], 'item': canonical})
+        elif filename == 'upvc-reinforcement':
+            items.append({'@type': 'ListItem', 'position': 2, 'name': COPY[locale]['geo_hub_link'],
+                          'item': f'{BASE_URL}/{route_for("product-hub", locale)}'})
+            items.append({'@type': 'ListItem', 'position': 3, 'name': COPY[locale]['geo_upvc_title'],
+                          'item': canonical})
         else:
-            label = {'about': 'About', 'products': 'Products', 'news': 'News', 'contact': 'Contact'}[filename]
+            labels = {'about': 'nav-about', 'products': 'nav-products', 'news': 'nav-news',
+                      'contact': 'nav-contact', 'product-hub': 'geo_hub_link'}
+            label = COPY[locale][labels[filename]]
             items.append({'@type': 'ListItem', 'position': 2, 'name': label, 'item': canonical})
         graph.append({'@type': 'BreadcrumbList', '@id': f'{canonical}#breadcrumb', 'itemListElement': items})
-    if filename == 'products':
+    if filename in ('products', 'upvc-reinforcement'):
         graph.append(product_schema())
     return {'@context': 'https://schema.org', '@graph': graph}
 
@@ -249,22 +265,32 @@ def event_meta(filename):
     }
 
 
+PAGE_META.update({
+    'product-hub': {'title': 'Steel Profiles | Pioneer Metal',
+                    'description': GEO_COPY['en']['geo_hub_intro'], 'image': 'resources/profile-study.webp'},
+    'upvc-reinforcement': {'title': GEO_COPY['en']['geo_upvc_title'] + ' | Pioneer Metal',
+                           'description': GEO_COPY['en']['geo_upvc_intro'], 'image': 'resources/Products_01.jpg'},
+})
+
 for filename, (page, title) in PAGES.items():
     meta = PAGE_META.get(filename) or event_meta(filename)
     title = meta['title']
     description = meta['description']
     image = absolute_url(meta['image'])
-    canonical = f'{BASE_URL}/' if filename == 'index' else f'{BASE_URL}/{filename}.html'
+    canonical = f'{BASE_URL}/{route_for(filename)}'
     schema = page_schema(filename, title, description, canonical, image)
     schema_json = json.dumps(schema, ensure_ascii=False, separators=(',', ':'))
     header = (ROOT / 'site/header.html').read_text(encoding='utf-8')
     header = header.replace(f'data-page="{page}"', f'data-page="{page}" aria-current="page"')
     content = detail(EVENT_PAGES[filename]) if filename in EVENT_PAGES else (ROOT / f'site/pages/{filename}.html').read_text(encoding='utf-8')
+    content = content.replace('{{spec_comparison}}', comparison_table(SPECS))
+    for shape in ('C', 'U', 'Tube'):
+        content = content.replace('{{spec_rows:' + shape + '}}', spec_rows(SPECS, shape))
     content = content.replace('{{event_news}}', '\n'.join(story(event) for event in sorted(EVENTS, key=lambda event: datetime.fromisoformat(event['startsAt']), reverse=True)))
     footer = (ROOT / 'site/footer.html').read_text(encoding='utf-8')
     hero_script = f'    <script type="module" src="hero-emblem.js?v={VERSION}"></script>' if page == 'home' else ''
     html = f'''<!doctype html>
-<html lang="en">
+<html lang="en" data-site-locale="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -299,7 +325,7 @@ for filename, (page, title) in PAGES.items():
     <script type="application/ld+json">{schema_json}</script>
 </head>
 <body class="{page}" id="top">
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" data-i18n="geo_skip" href="#main">Skip to content</a>
     <aside class="event-banner" data-event-banner hidden aria-label="Exhibition announcement">
       <a href="news.html"><span class="banner-event"><strong data-banner-phase></strong><span data-banner-name></span></span><span data-banner-date></span><span class="banner-link" data-banner-link></span></a>
     </aside>
@@ -337,12 +363,67 @@ for filename, (page, title) in PAGES.items():
         if key == 'footer-company':
             rendered_copy = rendered_copy.replace('{year}', str(datetime.now().year))
         html = re.sub(translated, lambda match: match[1] + rendered_copy + match[3], html)
-    (ROOT / f'{filename}.html').write_text(html, encoding='utf-8', newline='\n')
-    print(f'Built {filename}.html')
+    for locale in LOCALES:
+        localized = html
+        localized_title, localized_description = title, description
+        if locale != 'en':
+            if filename in GEO_META[locale]:
+                localized_title, localized_description = GEO_META[locale][filename]
+            elif filename == 'product-hub':
+                localized_title = COPY[locale]['geo_hub_title'] + ' | Pioneer Metal'
+                localized_description = COPY[locale]['geo_hub_intro']
+            elif filename == 'upvc-reinforcement':
+                localized_title = COPY[locale]['geo_upvc_title'] + ' | Pioneer Metal'
+                localized_description = COPY[locale]['geo_upvc_intro']
+            else:
+                event = EVENT_PAGES[filename]
+                localized_title = event['name'] + ' | Pioneer Metal'
+                localized_description = COPY[locale][event['summaryKey']]
+            localized = translate_markup(localized, COPY[locale], datetime.now().year)
+            localized = translate_attributes(localized, GEO_ATTRIBUTES, locale)
+            localized = localized_event_dates(localized, EVENTS, locale)
+        local_canonical = f'{BASE_URL}/{route_for(filename, locale)}'
+        localized = localized.replace('<html lang="en" data-site-locale="en">',
+                                      f'<html lang="{locale}" data-site-locale="{locale}"'
+                                      + (' data-static-only' if filename in ('product-hub', 'upvc-reinforcement') else '') + '>')
+        localized = localized.replace(f'<title>{escape(title)}</title>', f'<title>{escape(localized_title)}</title>')
+        for old, new in ((description, localized_description), (title, localized_title), (canonical, local_canonical)):
+            # Replace head metadata only, leaving page copy and structured data intact.
+            head, rest = localized.split('</head>', 1)
+            head = head.replace(f'content="{escape(old, quote=True)}"', f'content="{escape(new, quote=True)}"')
+            head = head.replace(f'href="{escape(old, quote=True)}"', f'href="{escape(new, quote=True)}"')
+            localized = head + '</head>' + rest
+        localized = localized.replace('content="en_US"', f'content="{dict(en="en_US", es="es_ES", pt="pt_BR")[locale]}"')
+        local_schema = page_schema(filename, localized_title, localized_description, local_canonical, image, locale)
+        localized = re.sub(r'(<script type="application/ld\+json">).*?(</script>)',
+                           lambda m: m[1] + json.dumps(local_schema, ensure_ascii=False, separators=(',', ':')) + m[2],
+                           localized, count=1, flags=re.S)
+        alternate_links = '\n'.join(f'    <link rel="alternate" hreflang="{lang}" href="{BASE_URL}/{route_for(filename, lang)}">'
+                                    for lang in LOCALES)
+        alternate_links += f'\n    <link rel="alternate" hreflang="x-default" href="{canonical}">'
+        localized = localized.replace('</head>', alternate_links + '\n</head>')
+        if filename in ('product-hub', 'upvc-reinforcement'):
+            def static_options(match):
+                return re.sub(r'<option value="(?!en"|es"|pt")[a-z]+"[^>]*>[\s\S]*?</option>', '', match[0])
+            localized = re.sub(r'<select\b[^>]*id="language"[^>]*>[\s\S]*?</select>',
+                               static_options, localized)
+        prefix = root_prefix(filename, locale)
+        locale_links = ' '.join(f'<a href="{prefix}{route_for(filename, lang) or "./"}" hreflang="{lang}" lang="{lang}"'
+                                + (' aria-current="true"' if lang == locale else '') + f'>{label}</a>'
+                                for lang, label in [('en', 'English'), ('es', 'Español'), ('pt', 'Português')])
+        localized = relative_links(localized, filename, locale, PAGES)
+        localized = localized.replace('<footer class="site-footer">',
+                                      '<footer class="site-footer"><nav class="geo-languages wrap" aria-label="'
+                                      + escape(COPY[locale]['geo_languages']) + '">' + locale_links + '</nav>')
+        localized = re.sub(r'[ \t]+(?=\n)', '', localized)
+        output = output_for(ROOT, filename, locale)
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(localized, encoding='utf-8', newline='\n')
+        print(f'Built {output.relative_to(ROOT)}')
 
 
 def build_sitemap():
-    urls = [f'{BASE_URL}/'] + [f'{BASE_URL}/{name}.html' for name in PAGES if name != 'index']
+    urls = [f'{BASE_URL}/{route_for(name, locale)}' for name in PAGES for locale in LOCALES]
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for url in urls:
