@@ -1,0 +1,26 @@
+# Hebei Pioneer Metal Products Factory
+# Allow search engines and AI answer engines to crawl and cite this site.
+User-agent: *
+Allow: /
+
+# Search and citation crawlers
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: GPTBot
+Allow: /
+User-agent: Googlebot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: Bingbot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://pioneer-metal.github.io/sitemap.xml
