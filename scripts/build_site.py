@@ -392,9 +392,10 @@ for filename, (page, title) in PAGES.items():
                                 + (' aria-current="true"' if lang == locale else '') + f'>{label}</a>'
                                 for lang, label in [('en', 'English'), ('es', 'Español'), ('pt', 'Português')])
         localized = relative_links(localized, filename, locale, PAGES)
-        localized = localized.replace('<footer class="site-footer">',
-                                      '<footer class="site-footer"><nav class="geo-languages wrap" aria-label="'
-                                      + escape(COPY[locale]['geo_languages']) + '">' + locale_links + '</nav>')
+        localized = localized.replace('<a data-i18n="back_top" href="#top">',
+                                      '<nav class="geo-languages" aria-label="'
+                                      + escape(COPY[locale]['geo_languages']) + '">' + locale_links + '</nav>'
+                                      + '<a data-i18n="back_top" href="#top">')
         localized = re.sub(r'[ \t]+(?=\n)', '', localized)
         output = output_for(ROOT, filename, locale)
         output.parent.mkdir(parents=True, exist_ok=True)

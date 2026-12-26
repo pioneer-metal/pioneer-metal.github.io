@@ -433,20 +433,7 @@ html:not(.enhanced) .home .monument-hero { min-height: calc(100svh - 88px - var(
 
 .footer-legal-name { margin: 16px 0 0; color: var(--deep-muted); font-size: var(--step-small); max-width: none; }
 
-.geo-languages a {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-}
-.geo-languages {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-    padding-block: 24px;
-    padding-inline: 0;
-}
+.footer-legal { flex-wrap: wrap; }
+.geo-languages { display: flex; flex-wrap: wrap; gap: 16px; }
+.geo-languages a:hover { color: var(--deep-muted); }
 .geo-languages [aria-current] { font-weight: 600; }
-.reinforcement-quote { margin-top: 56px; max-width: 70ch; }
-.reinforcement-quote h3 { margin-bottom: 16px; }
-.reinforcement-quote-list { padding-inline-start: 24px; }
-.reinforcement-quote-list li + li { margin-top: 8px; }
-.reinforcement-quote .button { margin-top: 24px; background: var(--light); color: var(--deep); }

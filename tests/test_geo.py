@@ -99,11 +99,10 @@ class GeoPagesTest(unittest.TestCase):
             for values in specs.values():
                 for value in values.values():
                     self.assertIn(value, html)
-            for key in ("geo_order_step1", "geo_order_step2", "geo_order_step3"):
-                self.assertIn(f'data-i18n="{key}"', html)
+            self.assertIn('data-i18n="geo_order_intro"', html)
             self.assertEqual({a.get("id") for _, a in page.tags if "section-model" in a.get("class", "").split()},
                              {"section-c", "section-u", "section-tube"})
-            self.assertTrue(any(a.get("href") == "#regular-sections" for a in page.attrs("a")))
+            self.assertTrue(any(a.get("href") == "#reinforcement" for a in page.attrs("a")))
             self.assertIsNone(re.search(r'<th[^>]*>\s*</th>', html))
             home = page_at(file_for(route_path("", locale)))
             self.assertTrue(any(a.get("data-profile-destination") is not None
