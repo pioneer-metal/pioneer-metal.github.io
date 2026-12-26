@@ -8,8 +8,7 @@ from urllib.parse import urlsplit, urlunsplit
 LOCALES = ("en", "es", "pt")
 ROUTES = {
     "index": "",
-    "product-hub": "products/",
-    "upvc-reinforcement": "products/upvc-steel-reinforcement/",
+    "upvc-reinforcement": "upvc-steel-reinforcement.html",
 }
 
 
@@ -92,23 +91,3 @@ def spec_rows(specs, shape):
         f'<tr><th scope="row" data-i18n="{key}"></th><td>{escape(value)}</td></tr>'
         for key, value in values.items()
     )
-
-
-def comparison_table(specs):
-    rows = []
-    for key in ("width", "height", "return", "thickness", "grades", "standard"):
-        cells = []
-        for shape in ("C", "U", "Tube"):
-            value = specs[shape].get(key, specs["common"].get(key))
-            cells.append(f"<td>{escape(value)}</td>" if value else
-                         '<td data-i18n="geo_not_applicable">Not listed</td>')
-        rows.append(f'<tr><th scope="row" data-i18n="{key}"></th>{"".join(cells)}</tr>')
-    desktop = ('<table><thead><tr><th scope="col" data-i18n="geo_shape">Section</th>'
-               '<th scope="col">C</th><th scope="col">U</th>'
-               '<th scope="col" data-i18n="geo_tube">Tube</th></tr></thead><tbody>'
-               + "\n".join(rows) + "</tbody></table>")
-    mobile = []
-    for shape in ("C", "U", "Tube"):
-        heading = '<h3 data-i18n="geo_tube">Tube</h3>' if shape == "Tube" else f"<h3>{shape}</h3>"
-        mobile.append(f"<section>{heading}<table><tbody>{spec_rows(specs, shape)}</tbody></table></section>")
-    return f'<div class="geo-desktop-specs">{desktop}</div><div class="geo-mobile-specs">{"".join(mobile)}</div>'

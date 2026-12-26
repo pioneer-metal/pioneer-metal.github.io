@@ -97,7 +97,7 @@
         description.dataset.i18n = profile.description;
         setCopy(description, translate(profile.description));
         const destination = selectedProfile === 'reinforcement'
-            ? 'products/upvc-steel-reinforcement/' : `products.html#${selectedProfile}`;
+            ? 'upvc-steel-reinforcement.html' : `products.html#${selectedProfile}`;
         const localePrefix = staticLocales.includes(staticLocale) && staticLocale !== 'en' ? `${staticLocale}/` : '';
         selector.querySelector('[data-profile-destination]').href = siteUrl(localePrefix + destination);
         selector.querySelectorAll('[data-profile]').forEach(option => {

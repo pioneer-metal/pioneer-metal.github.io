@@ -139,7 +139,7 @@ const i18nData = {
     "geo_hub_title": "Steel profiles",
     "geo_hub_intro": "Explore reinforcement steel, drywall and ceiling sections, and custom fabrication from Pioneer Metal.",
     "geo_upvc_title": "Galvanized steel reinforcement for uPVC windows and doors",
-    "geo_upvc_intro": "Pioneer Metal supplies galvanized steel reinforcement in C, U and tube sections for uPVC window and door systems.",
+    "geo_upvc_intro": "Pioneer Metal supplies galvanized steel reinforcement in C, U and tube sections for uPVC window and door systems. Catalogue thickness ranges from 0.7 to 2.0 mm.",
     "geo_upvc_details": "Explore reinforcement specifications",
     "geo_specs_title": "Catalogue dimensions",
     "geo_specs_intro": "Compare the catalogue ranges below. Confirm the profile dimensions and material for your application before ordering.",
@@ -161,7 +161,8 @@ const i18nData = {
     "geo_not_applicable": "Not listed",
     "geo_skip": "Skip to content",
     "geo_explore": "Explore profiles",
-    "geo_whatsapp": "Chat on WhatsApp"
+    "geo_whatsapp": "Chat on WhatsApp",
+    "geo_upvc_heading": "uPVC Steel Reinforcement"
   },
   "es": {
     "nav-home": "Inicio",
@@ -302,7 +303,7 @@ const i18nData = {
     "geo_hub_title": "Perfiles de acero",
     "geo_hub_intro": "Explore el acero de refuerzo, los perfiles para tabiquería y techos y la fabricación a medida de Pioneer Metal.",
     "geo_upvc_title": "Refuerzo de acero galvanizado para ventanas y puertas de uPVC",
-    "geo_upvc_intro": "Pioneer Metal suministra refuerzos de acero galvanizado en secciones C, U y tubular para sistemas de ventanas y puertas de uPVC.",
+    "geo_upvc_intro": "Pioneer Metal suministra refuerzos de acero galvanizado en secciones C, U y tubular para sistemas de ventanas y puertas de uPVC. El espesor del catálogo va de 0,7 a 2,0 mm.",
     "geo_upvc_details": "Consultar especificaciones del refuerzo",
     "geo_specs_title": "Dimensiones del catálogo",
     "geo_specs_intro": "Compare los rangos del catálogo. Confirme las dimensiones del perfil y el material para su aplicación antes de realizar el pedido.",
@@ -324,7 +325,8 @@ const i18nData = {
     "geo_not_applicable": "No indicado",
     "geo_skip": "Saltar al contenido",
     "geo_explore": "Explorar perfiles",
-    "geo_whatsapp": "Chatear por WhatsApp"
+    "geo_whatsapp": "Chatear por WhatsApp",
+    "geo_upvc_heading": "Refuerzo de acero para uPVC"
   },
   "pt": {
     "nav-home": "Início",
@@ -465,7 +467,7 @@ const i18nData = {
     "geo_hub_title": "Perfis de aço",
     "geo_hub_intro": "Conheça o aço de reforço, os perfis para paredes e tetos e a fabricação sob medida da Pioneer Metal.",
     "geo_upvc_title": "Reforço de aço galvanizado para janelas e portas de uPVC",
-    "geo_upvc_intro": "A Pioneer Metal fornece reforços de aço galvanizado em seções C, U e tubular para sistemas de janelas e portas de uPVC.",
+    "geo_upvc_intro": "A Pioneer Metal fornece reforços de aço galvanizado em seções C, U e tubular para sistemas de janelas e portas de uPVC. A espessura no catálogo varia de 0,7 a 2,0 mm.",
     "geo_upvc_details": "Consultar especificações do reforço",
     "geo_specs_title": "Dimensões do catálogo",
     "geo_specs_intro": "Compare as faixas do catálogo. Confirme as dimensões do perfil e o material para sua aplicação antes de fazer o pedido.",
@@ -487,7 +489,8 @@ const i18nData = {
     "geo_not_applicable": "Não informado",
     "geo_skip": "Pular para o conteúdo",
     "geo_explore": "Explorar perfis",
-    "geo_whatsapp": "Conversar pelo WhatsApp"
+    "geo_whatsapp": "Conversar pelo WhatsApp",
+    "geo_upvc_heading": "Reforço de aço para uPVC"
   },
   "ru": {
     "nav-home": "Главная",

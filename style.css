@@ -443,29 +443,9 @@ html:not(.enhanced) .home .monument-hero { min-height: calc(100svh - 88px - var(
     padding-inline: 0;
 }
 .geo-languages [aria-current] { font-weight: 600; }
-.geo-product-hero .page-title { font-size: clamp(40px, 5vw, 76px); }
-.geo-specs .showcase-heading h2 { margin-left: 0; }
-.geo-table-wrap { overflow-x: auto; }
-.geo-mobile-specs { display: none; }
-.geo-specs table { width: 100%; border-collapse: collapse; text-align: left; }
-.geo-specs th, .geo-specs td {
-    border-bottom: 1px solid var(--muted);
-    padding: 16px 12px;
-    vertical-align: top;
-}
-.geo-specs th { font-weight: 600; }
-.geo-specs .section-note { margin-block: 24px; color: var(--muted); }
-.geo-specs .text-link + .text-link { margin-inline-start: 20px; }
 .geo-order-list { padding-inline-start: 24px; }
 .geo-order-list li + li { margin-top: 8px; }
 .geo-order .intro-body { max-width: 70ch; margin-inline-start: 33.333%; }
-@media (max-width: 600px) {
-    .geo-desktop-specs { display: none; }
-    .geo-mobile-specs { display: grid; gap: 32px; }
-    .geo-mobile-specs h3 { margin-bottom: 12px; }
-    .geo-specs th, .geo-specs td { padding: 12px 8px; }
-    .geo-specs .text-link + .text-link { margin-inline-start: 0; }
-}
 @media (max-width: 900px) {
     .geo-order .intro-body { margin-inline-start: 0; }
 }
