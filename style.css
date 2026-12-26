@@ -50,6 +50,10 @@ button, select { cursor: pointer; }
 button { border: 0; border-radius: 0; }
 a, button { -webkit-tap-highlight-color: transparent; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
+[data-reveal]:focus-within, .section-model:focus-within {
+    opacity: 1 !important;
+    transform: none !important;
+}
 .inquiry-band:focus-visible { outline-color: var(--accent-ink); }
 .wrap { padding-inline: var(--margin); }
 .section-space { padding-block: var(--section-space); }
@@ -388,7 +392,13 @@ html[dir='rtl'] .profile-option:hover, html[dir='rtl'] .profile-option.is-active
     .section-diagram svg { height: 260px; }
     .section-options { margin-bottom: 32px; }
 }
-@media (max-width: 380px) { :root { --margin: 16px; } }
+@media (max-width: 380px) {
+    :root { --margin: 16px; }
+    .site-header .brand { width: 80px; }
+    .header-tools { gap: 6px; }
+    .language select { width: 76px; }
+    .theme-select { width: 62px; }
+}
 @media (prefers-reduced-motion: no-preference) {
     .enhanced .name-line { animation: name-rise 1000ms var(--ease-out) both; }
     .enhanced .name-line:nth-child(2) { animation-delay: 100ms; }

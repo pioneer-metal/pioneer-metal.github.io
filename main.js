@@ -216,6 +216,7 @@
 
     const sectionSelector = document.querySelector('[data-section-selector]');
     if (sectionSelector) {
+        let sectionTransition;
         const chooseSection = model => {
             sectionSelector.querySelectorAll('.section-model').forEach(panel => {
                 panel.hidden = panel.id !== `section-${model}`;
@@ -230,7 +231,15 @@
         sectionSelector.querySelectorAll('[data-section]').forEach(link => {
             link.addEventListener('click', event => {
                 event.preventDefault();
+                sectionTransition?.cancel();
                 chooseSection(link.dataset.section);
+                const panel = sectionSelector.querySelector(`#section-${link.dataset.section}`);
+                if (panel && !reduceMotion.matches && panel.animate) {
+                    sectionTransition = panel.animate([
+                        { opacity: 0, transform: 'translateY(12px)' },
+                        { opacity: 1, transform: 'translateY(0)' }
+                    ], { duration: 350, easing: 'cubic-bezier(0.22,1,0.36,1)' });
+                }
                 history.replaceState(null, '', link.getAttribute('href'));
             });
         });
