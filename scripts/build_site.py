@@ -334,6 +334,8 @@ for filename, (page, title) in PAGES.items():
         # The static, no-script page must carry the same canonical English copy.
         translated = r'(<(?P<tag>[a-z][a-z0-9]*)\b[^>]*data-i18n="' + re.escape(key) + r'"[^>]*>)[\s\S]*?(</(?P=tag)>)'
         rendered_copy = escape(copy, quote=False).replace('&lt;br&gt;', '<br>')
+        if key == 'footer-company':
+            rendered_copy = rendered_copy.replace('{year}', str(datetime.now().year))
         html = re.sub(translated, lambda match: match[1] + rendered_copy + match[3], html)
     (ROOT / f'{filename}.html').write_text(html, encoding='utf-8', newline='\n')
     print(f'Built {filename}.html')
