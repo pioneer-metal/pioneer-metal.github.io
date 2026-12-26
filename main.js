@@ -101,7 +101,7 @@
         root.dir = currentLanguage === 'ar' ? 'rtl' : 'ltr';
         document.querySelectorAll('[data-i18n]').forEach(element => {
             const copy = translate(element.dataset.i18n);
-            if (copy) setCopy(element, copy);
+            if (copy) setCopy(element, element.dataset.i18n === 'footer-company' ? copy.replace('{year}', new Date().getFullYear()) : copy);
         });
         const languageSelect = document.querySelector('#language');
         languageSelect.value = currentLanguage;

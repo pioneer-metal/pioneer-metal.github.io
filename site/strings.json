@@ -5,7 +5,7 @@
     "nav-products": "Products",
     "nav-news": "News",
     "nav-contact": "Contact",
-    "footer-company": "© 2025 Pioneer Metal Products Factory.",
+    "footer-company": "© {year} Hebei Pioneer Metal Products Factory.",
     "footer-rights": "All Rights Reserved",
     "hero-title": "Steel Profiles",
     "hero-desc": "Cold-rolled sections for window systems and industrial infrastructure.",
@@ -27,7 +27,7 @@
     "stat-countries-d": "Travelled to 30+ countries, successfully exporting to 24+ nations globally.",
     "about-header": "Our Story",
     "about-subheader": "Steel sections for window, door and drywall systems.",
-    "about-intro": "Pioneer Metal Products Factory supplies high-quality metal sections across China. We specialize in reinforcement steel for uPVC windows and doors, drywall sections, and other profiles.",
+    "about-intro": "Hebei Pioneer Metal Products Factory supplies high-quality metal sections across China. We specialize in reinforcement steel for uPVC windows and doors, drywall sections, and other profiles.",
     "about-quote": "Precision is our promise.",
     "story-t": "Manufacturing<br>Power",
     "story-d1": "Our factory is equipped with advanced automated production lines. We integrate precision engineering with rapid manufacturing to deliver cold-rolled steel solutions that define industry standards.",
@@ -132,7 +132,8 @@
     "theme_system": "System",
     "theme_light": "Light",
     "theme_dark": "Dark",
-    "language_label": "Language"
+    "language_label": "Language",
+    "footer_legal_entity": "Legal entity:"
   },
   "es": {
     "nav-home": "Inicio",
@@ -140,7 +141,7 @@
     "nav-products": "Productos",
     "nav-news": "Noticias",
     "nav-contact": "Contacto",
-    "footer-company": "&copy; 2025 PIONEER METAL PRODUCTS FACTORY.",
+    "footer-company": "© {year} Hebei Pioneer Metal Products Factory.",
     "footer-rights": "Todos los derechos reservados",
     "hero-title": "Perfiles de acero",
     "hero-desc": "Secciones laminadas en frío para sistemas de ventanas e infraestructura industrial.",
@@ -162,7 +163,7 @@
     "stat-countries-d": "Viajó a más de 30 países, exportando con éxito a más de 24 naciones a nivel mundial.",
     "about-header": "Nuestra Historia",
     "about-subheader": "Perfiles de acero para ventanas, puertas y sistemas de paneles de yeso.",
-    "about-intro": "Pioneer Metal Product Factory es un proveedor líder de secciones metálicas de alta calidad, sirviendo a una amplia gama de industrias en toda China. Con años de experiencia, nos especializamos en la fabricación de acero de refuerzo de ventanas y puertas de uPvc, ofreciendo secciones de acero para paneles de yeso y otros.",
+    "about-intro": "Hebei Pioneer Metal Products Factory es un proveedor líder de secciones metálicas de alta calidad, sirviendo a una amplia gama de industrias en toda China. Con años de experiencia, nos especializamos en la fabricación de acero de refuerzo de ventanas y puertas de uPvc, ofreciendo secciones de acero para paneles de yeso y otros.",
     "about-quote": "La precisión es nuestra promesa.",
     "story-t": "Poder de<br>Fabricación",
     "story-d1": "Nuestra fábrica está equipada con líneas de producción automatizadas avanzadas. Integramos la ingeniería de precisión con la fabricación rápida para ofrecer soluciones de acero laminado en frío que definen los estándares de la industria.",
@@ -267,7 +268,8 @@
     "theme_system": "Sistema",
     "theme_light": "Claro",
     "theme_dark": "Oscuro",
-    "language_label": "Idioma"
+    "language_label": "Idioma",
+    "footer_legal_entity": "Entidad legal:"
   },
   "pt": {
     "nav-home": "Início",
@@ -275,7 +277,7 @@
     "nav-products": "Produtos",
     "nav-news": "Notícias",
     "nav-contact": "Contato",
-    "footer-company": "&copy; 2025 PIONEER METAL PRODUCTS FACTORY.",
+    "footer-company": "© {year} Hebei Pioneer Metal Products Factory.",
     "footer-rights": "Todos os direitos reservados",
     "hero-title": "Perfis de aço",
     "hero-desc": "Perfis laminados a frio para sistemas de janelas e infraestrutura industrial.",
@@ -297,7 +299,7 @@
     "stat-countries-d": "Viajou para mais de 30 países, exportando com sucesso para mais de 24 nações globalmente.",
     "about-header": "Nossa História",
     "about-subheader": "Perfis de aço para janelas, portas e sistemas de drywall.",
-    "about-intro": "A Pioneer Metal Product Factory é uma fornecedora líder de seções metálicas de alta qualidade, atendendo a uma ampla gama de indústrias em toda a China. Com anos de experiência, somos especializados na fabricação de aço de reforço de janelas e portas de uPvc, oferecendo seções de aço para drywall e outros.",
+    "about-intro": "A Hebei Pioneer Metal Products Factory é uma fornecedora líder de seções metálicas de alta qualidade, atendendo a uma ampla gama de indústrias em toda a China. Com anos de experiência, somos especializados na fabricação de aço de reforço de janelas e portas de uPvc, oferecendo seções de aço para drywall e outros.",
     "about-quote": "A precisão é nossa promessa.",
     "story-t": "Poder de<br>Fabricação",
     "story-d1": "Nossa fábrica está equipada com linhas de produção automatizadas avançadas. Integramos engenharia de precisão com fabricação rápida para oferecer soluções de aço laminado a frio que definem os padrões da indústria.",
@@ -402,7 +404,8 @@
     "theme_system": "Sistema",
     "theme_light": "Claro",
     "theme_dark": "Escuro",
-    "language_label": "Idioma"
+    "language_label": "Idioma",
+    "footer_legal_entity": "Entidade legal:"
   },
   "ru": {
     "nav-home": "Главная",
@@ -410,7 +413,7 @@
     "nav-products": "Продукция",
     "nav-news": "Новости",
     "nav-contact": "Контакты",
-    "footer-company": "&copy; 2025 PIONEER METAL PRODUCTS FACTORY.",
+    "footer-company": "© {year} Hebei Pioneer Metal Products Factory.",
     "footer-rights": "Все права защищены",
     "hero-title": "Стальные профили",
     "hero-desc": "Холоднокатаные профили для оконных систем и промышленной инфраструктуры.",
@@ -432,7 +435,7 @@
     "stat-countries-d": "Поставки в 30+ стран, успешный экспорт в 24+ страны мира.",
     "about-header": "Наша История",
     "about-subheader": "Стальные профили для окон, дверей и гипсокартонных систем.",
-    "about-intro": "Завод Pioneer Metal является ведущим поставщиком высококачественных металлических профилей, обслуживающим широкий спектр отраслей промышленности в Китае. Обладая многолетним опытом, мы специализируемся на производстве армирующей стали для окон и дверей из ПВХ, предлагая стальные профили для гипсокартона и другое.",
+    "about-intro": "Hebei Pioneer Metal Products Factory является ведущим поставщиком высококачественных металлических профилей, обслуживающим широкий спектр отраслей промышленности в Китае. Обладая многолетним опытом, мы специализируемся на производстве армирующей стали для окон и дверей из ПВХ, предлагая стальные профили для гипсокартона и другое.",
     "about-quote": "Точность — наше обещание.",
     "story-t": "Мощность<br>Производства",
     "story-d1": "Наш завод оснащен современными автоматизированными производственными линиями. Мы интегрируем прецизионное проектирование с быстрым производством для предоставления холоднокатаных стальных решений, определяющих отраслевые стандарты.",
@@ -537,7 +540,8 @@
     "theme_system": "Системная",
     "theme_light": "Светлая",
     "theme_dark": "Тёмная",
-    "language_label": "Язык"
+    "language_label": "Язык",
+    "footer_legal_entity": "Юридическое лицо:"
   },
   "ja": {
     "nav-home": "ホーム",
@@ -545,7 +549,7 @@
     "nav-products": "製品",
     "nav-news": "ニュース",
     "nav-contact": "お問い合わせ",
-    "footer-company": "&copy; 2025 PIONEER METAL PRODUCTS FACTORY.",
+    "footer-company": "© {year} Hebei Pioneer Metal Products Factory.",
     "footer-rights": "無断転載を禁じます",
     "hero-title": "鋼製プロファイル",
     "hero-desc": "窓システムや産業インフラ向けの冷間圧延鋼材です。",
@@ -567,7 +571,7 @@
     "stat-countries-d": "30カ国以上を訪問し、世界24カ国以上への輸出に成功しています。",
     "about-header": "私たちの物語",
     "about-subheader": "窓、ドア、乾式壁システム向けの鋼製プロファイル。",
-    "about-intro": "Pioneer Metal Product Factoryは、高品質の金属セクションのリーディングサプライヤーであり、中国全土の幅広い産業にサービスを提供しています。多年にわたる専門知識を活かし、uPvcの窓やドアの補強鋼の製造を専門とし、ドライウォール用鋼材などを提供しています。",
+    "about-intro": "Hebei Pioneer Metal Products Factoryは、高品質の金属セクションのリーディングサプライヤーであり、中国全土の幅広い産業にサービスを提供しています。多年にわたる専門知識を活かし、uPvcの窓やドアの補強鋼の製造を専門とし、ドライウォール用鋼材などを提供しています。",
     "about-quote": "精密さをお約束します。",
     "story-t": "製造の<br>力",
     "story-d1": "当社の工場は、高度な自動生産ラインを備えています。精密工学と迅速な製造を統合し、業界標準を定義する冷間圧延鋼ソリューションを提供します。",
@@ -672,7 +676,8 @@
     "theme_system": "システム",
     "theme_light": "ライト",
     "theme_dark": "ダーク",
-    "language_label": "言語"
+    "language_label": "言語",
+    "footer_legal_entity": "法人名："
   },
   "ko": {
     "nav-home": "홈",
@@ -680,7 +685,7 @@
     "nav-products": "제품",
     "nav-news": "뉴스",
     "nav-contact": "문의",
-    "footer-company": "&copy; 2025 PIONEER METAL PRODUCTS FACTORY.",
+    "footer-company": "© {year} Hebei Pioneer Metal Products Factory.",
     "footer-rights": "모든 권리 보유",
     "hero-title": "철강 프로파일",
     "hero-desc": "창호 시스템과 산업 인프라를 위한 냉간 압연 강재입니다.",
@@ -702,7 +707,7 @@
     "stat-countries-d": "30개국 이상을 방문하고 전 세계 24개국 이상으로 성공적으로 수출하고 있습니다.",
     "about-header": "우리의 이야기",
     "about-subheader": "창호, 문, 건식 벽체 시스템을 위한 철강 프로파일.",
-    "about-intro": "Pioneer Metal Product Factory는 고품질 금속 섹션의 선도적인 공급업체로, 중국 전역의 다양한 산업 분야에 서비스를 제공하고 있습니다. 수년간의 전문 지식을 바탕으로 uPvc 창호 및 도어용 보강강 제조를 전문으로 하며, 드라이월용 강재 등을 제공합니다.",
+    "about-intro": "Hebei Pioneer Metal Products Factory는 고품질 금속 섹션의 선도적인 공급업체로, 중국 전역의 다양한 산업 분야에 서비스를 제공하고 있습니다. 수년간의 전문 지식을 바탕으로 uPvc 창호 및 도어용 보강강 제조를 전문으로 하며, 드라이월용 강재 등을 제공합니다.",
     "about-quote": "정밀함을 약속합니다.",
     "story-t": "제조의<br>힘",
     "story-d1": "당사 공장은 첨단 자동화 생산 라인을 갖추고 있습니다. 정밀 공학과 신속한 제조를 통합하여 업계 표준을 정의하는 냉간 압연 강철 솔루션을 제공합니다.",
@@ -807,7 +812,8 @@
     "theme_system": "시스템",
     "theme_light": "라이트",
     "theme_dark": "다크",
-    "language_label": "언어"
+    "language_label": "언어",
+    "footer_legal_entity": "법인명:"
   },
   "ar": {
     "nav-home": "الرئيسية",
@@ -815,7 +821,7 @@
     "nav-products": "المنتجات",
     "nav-news": "الأخبار",
     "nav-contact": "اتصل بنا",
-    "footer-company": "&copy; 2025 مصنع بايونير للمنتجات المعدنية.",
+    "footer-company": "© {year} Hebei Pioneer Metal Products Factory.",
     "footer-rights": "جميع الحقوق محفوظة",
     "hero-title": "مقاطع فولاذية",
     "hero-desc": "مقاطع مدرفلة على البارد لأنظمة النوافذ والبنية التحتية الصناعية.",
@@ -837,7 +843,7 @@
     "stat-countries-d": "سافرت إلى أكثر من 30 دولة، وصدرت بنجاح إلى أكثر من 24 دولة عالمياً.",
     "about-header": "قصتنا",
     "about-subheader": "مقاطع فولاذية للنوافذ والأبواب وأنظمة الجدران الجافة.",
-    "about-intro": "مصنع بايونير ميتال هو مورد رائد للمقاطع المعدنية عالية الجودة، يخدم مجموعة واسعة من الصناعات في جميع أنحاء الصين. بفضل سنوات من الخبرة، نحن متخصصون في تصنيع الفولاذ المقوى لنوافذ وأبواب uPvc، ونقدم مقاطع فولاذية للجدران الجافة وغيرها.",
+    "about-intro": "Hebei Pioneer Metal Products Factory هو مورد رائد للمقاطع المعدنية عالية الجودة، يخدم مجموعة واسعة من الصناعات في جميع أنحاء الصين. بفضل سنوات من الخبرة، نحن متخصصون في تصنيع الفولاذ المقوى لنوافذ وأبواب uPvc، ونقدم مقاطع فولاذية للجدران الجافة وغيرها.",
     "about-quote": "الدقة هي وعدنا.",
     "story-t": "قوة<br>التصنيع",
     "story-d1": "مصنعنا مجهز بخطوط إنتاج آلية متقدمة. نحن ندمج الهندسة الدقيقة مع التصنيع السريع لتقديم حلول الصلب المدرفل على البارد التي تحدد معايير الصناعة.",
@@ -942,7 +948,8 @@
     "theme_system": "النظام",
     "theme_light": "فاتح",
     "theme_dark": "داكن",
-    "language_label": "اللغة"
+    "language_label": "اللغة",
+    "footer_legal_entity": "الكيان القانوني:"
   },
   "fr": {
     "nav-home": "Accueil",
@@ -950,7 +957,7 @@
     "nav-products": "Produits",
     "nav-news": "Actualités",
     "nav-contact": "Contact",
-    "footer-company": "&copy; 2025 USINE DE PRODUITS MÉTALLIQUES PIONEER.",
+    "footer-company": "© {year} Hebei Pioneer Metal Products Factory.",
     "footer-rights": "Tous droits réservés",
     "hero-title": "Profilés en acier",
     "hero-desc": "Des profilés laminés à froid pour les fenêtres et les infrastructures industrielles.",
@@ -972,7 +979,7 @@
     "stat-countries-d": "Présence dans plus de 30 pays, exportations réussies vers plus de 24 nations dans le monde.",
     "about-header": "Notre Histoire",
     "about-subheader": "Des profilés en acier pour fenêtres, portes et cloisons sèches.",
-    "about-intro": "L'usine de produits métalliques Pioneer est un fournisseur de premier plan de profilés métalliques de haute qualité, desservant un large éventail d'industries à travers la Chine. Avec des années d'expertise, nous nous spécialisons dans la fabrication d'acier de renfort pour fenêtres et portes en PVC, offrant des profilés en acier pour cloisons sèches et autres.",
+    "about-intro": "Hebei Pioneer Metal Products Factory est un fournisseur de premier plan de profilés métalliques de haute qualité, desservant un large éventail d'industries à travers la Chine. Avec des années d'expertise, nous nous spécialisons dans la fabrication d'acier de renfort pour fenêtres et portes en PVC, offrant des profilés en acier pour cloisons sèches et autres.",
     "about-quote": "La précision est notre promesse.",
     "story-t": "Puissance de<br>Fabrication",
     "story-d1": "Notre usine est équipée de lignes de production automatisées avancées. Nous intégrons l'ingénierie de précision à la fabrication rapide pour fournir des solutions en acier laminé à froid qui définissent les standards de l'industrie.",
@@ -1077,7 +1084,8 @@
     "theme_system": "Système",
     "theme_light": "Clair",
     "theme_dark": "Sombre",
-    "language_label": "Langue"
+    "language_label": "Langue",
+    "footer_legal_entity": "Entité juridique :"
   },
   "sq": {
     "nav-home": "Ballina",
@@ -1085,7 +1093,7 @@
     "nav-products": "Produktet",
     "nav-news": "Lajme",
     "nav-contact": "Kontakt",
-    "footer-company": "&copy; 2025 FABRIKA E PRODUKTEVE METALTIKE PIONEER.",
+    "footer-company": "© {year} Hebei Pioneer Metal Products Factory.",
     "footer-rights": "Të gjitha të drejtat e rezervuara",
     "hero-title": "Profile çeliku",
     "hero-desc": "Profile të petëzuara në të ftohtë për sisteme dritaresh dhe infrastrukturë industriale.",
@@ -1107,7 +1115,7 @@
     "stat-countries-d": "Udhëtuar në mbi 30 shtete, duke eksportuar me sukses në mbi 24 kombe globalisht.",
     "about-header": "Historia Jonë",
     "about-subheader": "Profile çeliku për dritare, dyer dhe sisteme të mureve të thata.",
-    "about-intro": "Fabrika e Produkteve Metalike Pioneer është një furnizues kryesor i seksioneve metalike me cilësi të lartë, duke u shërbyer një game të gjerë industrish në të gjithë Kinën. Me vite ekspertizë, ne jemi të specializuar në prodhimin e çelikut përforcues të dritareve dhe dyerve të uPvc, duke ofruar seksione çeliku për mure të thatë dhe të tjerë.",
+    "about-intro": "Hebei Pioneer Metal Products Factory është një furnizues kryesor i seksioneve metalike me cilësi të lartë, duke u shërbyer një game të gjerë industrish në të gjithë Kinën. Me vite ekspertizë, ne jemi të specializuar në prodhimin e çelikut përforcues të dritareve dhe dyerve të uPvc, duke ofruar seksione çeliku për mure të thatë dhe të tjerë.",
     "about-quote": "Saktësia është premtimi ynë.",
     "story-t": "Fuqia e<br>Prodhimit",
     "story-d1": "Fabrika jonë është e pajisur me linja të avancuara të prodhimit të automatizuar. Ne integrojmë inxhinierinë precize me prodhimin e shpejtë për të ofruar zgjidhje të çelikut të mbështjellë në të ftohtë që përcaktojnë standardet e industrisë.",
@@ -1212,7 +1220,8 @@
     "theme_system": "Sistemi",
     "theme_light": "E çelët",
     "theme_dark": "E errët",
-    "language_label": "Gjuha"
+    "language_label": "Gjuha",
+    "footer_legal_entity": "Subjekti juridik:"
   },
   "sr": {
     "nav-home": "Početna",
@@ -1220,7 +1229,7 @@
     "nav-products": "Proizvodi",
     "nav-news": "Vesti",
     "nav-contact": "Kontakt",
-    "footer-company": "&copy; 2025 PIONEER METAL PRODUCTS FACTORY.",
+    "footer-company": "© {year} Hebei Pioneer Metal Products Factory.",
     "footer-rights": "Sva prava zadržana",
     "hero-title": "Čelični profili",
     "hero-desc": "Hladno valjani profili za prozorske sisteme i industrijsku infrastrukturu.",
@@ -1242,7 +1251,7 @@
     "stat-countries-d": "Putovali u preko 30 zemalja, uspešno izvozimo u preko 24 nacije širom sveta.",
     "about-header": "Naša priča",
     "about-subheader": "Čelični profili za prozore, vrata i sisteme suvog zida.",
-    "about-intro": "Fabrika metalnih proizvoda Pioneer je vodeći dobavljač visokokvalitetnih metalnih profila, koji opslužuje širok spektar industrija širom Kine. Sa dugogodišnjim iskustvom, specijalizovani smo za proizvodnju čelika za ojačanje uPvc prozora i vrata, nudeći čelične profile za suvu gradnju i još mnogo toga.",
+    "about-intro": "Hebei Pioneer Metal Products Factory je vodeći dobavljač visokokvalitetnih metalnih profila, koji opslužuje širok spektar industrija širom Kine. Sa dugogodišnjim iskustvom, specijalizovani smo za proizvodnju čelika za ojačanje uPvc prozora i vrata, nudeći čelične profile za suvu gradnju i još mnogo toga.",
     "about-quote": "Preciznost je naše obećanje.",
     "story-t": "Snaga<br>proizvodnje",
     "story-d1": "Naša fabrika je opremljena naprednim automatizovanim proizvodnim linijama. Integrišemo precizno inženjerstvo sa brzom proizvodnjom kako bismo pružili hladno valjana čelična rešenja koja definišu industrijske standarde.",
@@ -1347,6 +1356,7 @@
     "theme_system": "Sistem",
     "theme_light": "Svetla",
     "theme_dark": "Tamna",
-    "language_label": "Језик"
+    "language_label": "Језик",
+    "footer_legal_entity": "Pravno lice:"
   }
 }

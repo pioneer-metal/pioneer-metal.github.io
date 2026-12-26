@@ -1,20 +1,23 @@
 """Build the static pages from shared shell and page fragments."""
-from pathlib import Path
-import re
-import json
-import hashlib
-from html import escape
 from datetime import datetime
+from html import escape
+from pathlib import Path
+from xml.sax.saxutils import escape as xml_escape
+import hashlib
+import json
+import re
+
 from event_pages import story, detail, event_path
 
 ROOT = Path(__file__).resolve().parent.parent
+BASE_URL = 'https://pioneer-metal.github.io'
 ASSETS = 'https://raw.githubusercontent.com/pioneer-metal/pioneer-metal.github.io/refs/heads/main/resources/'
 PAGES = {'index': ('home', 'Steel profiles, formed at Pioneer'),
          'about': ('about', 'Manufacturing at Pioneer'),
          'products': ('products', 'Steel profiles and custom fabrication'),
          'news': ('news', 'Global exhibitions'),
          'contact': ('contact', 'Start a conversation')}
-EVENTS = json.loads((ROOT / 'site/events.json').read_text())
+EVENTS = json.loads((ROOT / 'site/events.json').read_text(encoding='utf-8'))
 seen_event_ids = set()
 for event in EVENTS:
     if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', event['id']) or event['id'] in seen_event_ids:
@@ -25,27 +28,263 @@ for event in EVENTS:
         raise ValueError(f"Invalid event schedule: {event['id']}")
 EVENT_PAGES = {event_path(event).removesuffix('.html'): event for event in EVENTS}
 PAGES.update({name: ('news', event['name']) for name, event in EVENT_PAGES.items()})
-(ROOT / 'events.js').write_text('/* Generated from site/events.json. */\nconst siteEvents = ' + json.dumps(EVENTS, ensure_ascii=False, indent=2) + ';\n')
-COPY = json.loads((ROOT / 'site/strings.json').read_text())
-(ROOT / 'translations.js').write_text('/* Generated from site/strings.json by scripts/build_site.py. */\nconst i18nData = ' + json.dumps(COPY, ensure_ascii=False, indent=2) + ';\n')
+
+COPY = json.loads((ROOT / 'site/strings.json').read_text(encoding='utf-8'))
+(ROOT / 'events.js').write_text(
+    '/* Generated from site/events.json. */\nconst siteEvents = '
+    + json.dumps(EVENTS, ensure_ascii=False, indent=2) + ';\n',
+    encoding='utf-8', newline='\n')
+(ROOT / 'translations.js').write_text(
+    '/* Generated from site/strings.json by scripts/build_site.py. */\nconst i18nData = '
+    + json.dumps(COPY, ensure_ascii=False, indent=2) + ';\n',
+    encoding='utf-8', newline='\n')
 VERSION = hashlib.sha256(b''.join((ROOT / name).read_bytes() for name in ['style.css', 'main.js', 'translations.js', 'hero-emblem.js', 'resources/Favicon.svg', 'event-banner.js', 'events.js'])).hexdigest()[:10]
 FAVICON_VERSION = hashlib.sha256((ROOT / 'resources/Favicon.png').read_bytes()).hexdigest()[:10]
 
+COMPANY = {
+    'name': 'Hebei Pioneer Metal Products Factory',
+    'short_name': 'Pioneer Metal',
+    'legal_name': "Wen'an County Zhongyuan Metal Products Co., Ltd.",
+    'chinese_name': '文安县中原金属制品有限公司',
+    'email': 'pioneermetal@163.com',
+    'phone': '+8613656714278',
+    'phone_display': '+86 136 5671 4278',
+    'instagram': 'https://www.instagram.com/jackyqiu40/',
+    'founded': '2006',
+    'address': '106 East Street, Xinzhen Town, Hebei, China',
+    'street': '106 East Street',
+    'locality': 'Xinzhen Town',
+    'region': 'Hebei',
+    'country': 'CN',
+}
+
+PAGE_META = {
+    'index': {
+        'title': 'Hebei Pioneer Metal Products Factory | uPVC Window Reinforcement Steel',
+        'description': (
+            'Hebei Pioneer Metal Products Factory is a Chinese manufacturer of cold-rolled steel sections, '
+            'including reinforcement steel for uPVC windows and doors, drywall sections and custom profiles.'
+        ),
+        'image': 'resources/Home_03.jpg',
+    },
+    'about': {
+        'title': 'About | Hebei Pioneer Metal Products Factory',
+        'description': (
+            'Founded in 2006, Hebei Pioneer Metal Products Factory supplies cold-rolled steel sections, '
+            'reinforcement steel for uPVC windows and doors, drywall sections and custom profiles.'
+        ),
+        'image': 'resources/AboutUs_01.jpg',
+    },
+    'products': {
+        'title': 'uPVC Window Reinforcement Steel | Hebei Pioneer Metal Products Factory',
+        'description': (
+            'Reinforcement steel for uPVC windows and doors in C, U and tube sections. Thickness 0.7–2.0 mm, '
+            'DX51D / Q235 / Q195, EN 10346. Drywall and custom sections also available.'
+        ),
+        'image': 'resources/Products_01.jpg',
+    },
+    'news': {
+        'title': 'News & Exhibitions | Hebei Pioneer Metal Products Factory',
+        'description': (
+            'News, exhibitions and factory updates from Hebei Pioneer Metal Products Factory, including '
+            'Eurasia Window Fair, FENSTERBAU FRONTALE and FESQUA Brazil.'
+        ),
+        'image': 'resources/News_01.jpg',
+    },
+    'contact': {
+        'title': 'Contact | Hebei Pioneer Metal Products Factory',
+        'description': (
+            'Contact Hebei Pioneer Metal Products Factory about reinforcement steel for uPVC windows and doors. '
+            f"Email {COMPANY['email']} or WhatsApp {COMPANY['phone_display']}."
+        ),
+        'image': 'resources/Home_03.jpg',
+    },
+}
+
+
+def absolute_url(path):
+    if path.startswith(('http://', 'https://')):
+        return path
+    return f'{BASE_URL}/{path.lstrip("/")}'
+
+
+def organization_schema():
+    return {
+        '@type': 'Organization',
+        '@id': f'{BASE_URL}/#organization',
+        'name': COMPANY['name'],
+        'legalName': COMPANY['legal_name'],
+        'alternateName': [COMPANY['short_name'], 'Pioneer Metal Products Factory', COMPANY['chinese_name']],
+        'url': f'{BASE_URL}/',
+        'logo': f'{BASE_URL}/resources/logo.png',
+        'image': f'{BASE_URL}/resources/Home_03.jpg',
+        'description': (
+            'Chinese manufacturer of cold-rolled steel sections, including reinforcement steel '
+            'for uPVC windows and doors, drywall and ceiling sections and custom profiles.'
+        ),
+        'foundingDate': COMPANY['founded'],
+        'slogan': 'Precision is our promise.',
+        'email': COMPANY['email'],
+        'telephone': COMPANY['phone'],
+        'address': {
+            '@type': 'PostalAddress',
+            'streetAddress': COMPANY['street'],
+            'addressLocality': COMPANY['locality'],
+            'addressRegion': COMPANY['region'],
+            'addressCountry': COMPANY['country'],
+        },
+        'contactPoint': [{
+            '@type': 'ContactPoint',
+            'contactType': 'sales',
+            'email': COMPANY['email'],
+            'telephone': COMPANY['phone'],
+            'url': 'https://wa.me/8613656714278',
+            'availableLanguage': ['English', 'Chinese'],
+            'areaServed': 'Worldwide',
+        }],
+        'sameAs': [COMPANY['instagram']],
+        'areaServed': 'Worldwide',
+        'knowsAbout': [
+            'uPVC window reinforcement steel',
+            'reinforcement steel for uPVC windows and doors',
+            'cold-rolled steel profiles',
+            'drywall and ceiling sections',
+            'custom steel profiles',
+        ],
+    }
+
+
+def website_schema():
+    return {
+        '@type': 'WebSite',
+        '@id': f'{BASE_URL}/#website',
+        'url': f'{BASE_URL}/',
+        'name': COMPANY['name'],
+        'alternateName': COMPANY['short_name'],
+        'inLanguage': 'en',
+        'publisher': {'@id': f'{BASE_URL}/#organization'},
+    }
+
+
+def product_schema():
+    properties = [
+        ('Thickness', '0.7–2.0 mm'),
+        ('Material grades', 'DX51D, Q235, Q195'),
+        ('Profile shapes', 'C, U, Tube'),
+        ('Standard', 'EN 10346'),
+        ('C section width', '15–80 mm'),
+        ('C section height', '10–70 mm'),
+        ('C section return', '6–18 mm'),
+        ('U section width', '10–80 mm'),
+        ('U section height', '6–60 mm'),
+        ('Tube section width', '10–80 mm'),
+        ('Tube section height', '6–60 mm'),
+    ]
+    return {
+        '@type': 'Product',
+        '@id': f'{BASE_URL}/products.html#product',
+        'name': 'uPVC Window Reinforcement Steel',
+        'alternateName': [
+            'Reinforcement steel for uPVC windows and doors',
+            'Steel reinforcement',
+            'Galvanized steel profiles for uPVC/aluminium window and door systems',
+        ],
+        'description': (
+            'High-strength galvanized steel profiles for uPVC/aluminium window and door systems, '
+            'available in C, U and tube sections. Thickness 0.7–2.0 mm; material grades DX51D, '
+            'Q235 and Q195; standard EN 10346.'
+        ),
+        'image': f'{BASE_URL}/resources/Products_01.jpg',
+        'category': 'Steel reinforcement profile',
+        'material': 'Galvanized steel',
+        'brand': {'@type': 'Brand', 'name': COMPANY['name']},
+        'manufacturer': {'@id': f'{BASE_URL}/#organization'},
+        'url': f'{BASE_URL}/products.html#reinforcement',
+        'additionalProperty': [
+            {'@type': 'PropertyValue', 'name': name, 'value': value}
+            for name, value in properties
+        ],
+    }
+
+
+def page_schema(filename, title, description, canonical, image):
+    page_type = 'ContactPage' if filename == 'contact' else 'AboutPage' if filename == 'about' else 'CollectionPage' if filename == 'news' else 'WebPage'
+    graph = [
+        organization_schema(),
+        website_schema(),
+        {
+            '@type': page_type,
+            '@id': f'{canonical}#webpage',
+            'url': canonical,
+            'name': title,
+            'description': description,
+            'inLanguage': 'en',
+            'isPartOf': {'@id': f'{BASE_URL}/#website'},
+            'about': {'@id': f'{BASE_URL}/#organization'},
+            'primaryImageOfPage': {'@type': 'ImageObject', 'url': image},
+        },
+    ]
+    if filename != 'index':
+        items = [{'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': f'{BASE_URL}/'}]
+        if filename in EVENT_PAGES:
+            items.append({'@type': 'ListItem', 'position': 2, 'name': 'News', 'item': f'{BASE_URL}/news.html'})
+            items.append({'@type': 'ListItem', 'position': 3, 'name': EVENT_PAGES[filename]['name'], 'item': canonical})
+        else:
+            label = {'about': 'About', 'products': 'Products', 'news': 'News', 'contact': 'Contact'}[filename]
+            items.append({'@type': 'ListItem', 'position': 2, 'name': label, 'item': canonical})
+        graph.append({'@type': 'BreadcrumbList', '@id': f'{canonical}#breadcrumb', 'itemListElement': items})
+    if filename == 'products':
+        graph.append(product_schema())
+    return {'@context': 'https://schema.org', '@graph': graph}
+
+
+def event_meta(filename):
+    event = EVENT_PAGES[filename]
+    year = datetime.fromisoformat(event['startsAt']).year
+    summary = COPY['en'].get(event.get('summaryKey', ''), '')
+    return {
+        'title': f"{event['name']} {year} | {COMPANY['name']}",
+        'description': f"{COMPANY['name']} at {event['name']}, {event['city']}. {summary}".strip(),
+        'image': event.get('poster') or 'resources/Products_01.jpg',
+    }
+
+
 for filename, (page, title) in PAGES.items():
-    header = (ROOT / 'site/header.html').read_text()
+    meta = PAGE_META.get(filename) or event_meta(filename)
+    title = meta['title']
+    description = meta['description']
+    image = absolute_url(meta['image'])
+    canonical = f'{BASE_URL}/' if filename == 'index' else f'{BASE_URL}/{filename}.html'
+    schema = page_schema(filename, title, description, canonical, image)
+    schema_json = json.dumps(schema, ensure_ascii=False, separators=(',', ':'))
+    header = (ROOT / 'site/header.html').read_text(encoding='utf-8')
     header = header.replace(f'data-page="{page}"', f'data-page="{page}" aria-current="page"')
-    content = detail(EVENT_PAGES[filename]) if filename in EVENT_PAGES else (ROOT / f'site/pages/{filename}.html').read_text()
+    content = detail(EVENT_PAGES[filename]) if filename in EVENT_PAGES else (ROOT / f'site/pages/{filename}.html').read_text(encoding='utf-8')
     content = content.replace('{{event_news}}', '\n'.join(story(event) for event in sorted(EVENTS, key=lambda event: datetime.fromisoformat(event['startsAt']), reverse=True)))
-    footer = (ROOT / 'site/footer.html').read_text()
-    hero_script = f'    <script type="module" src="hero-emblem.js?v={VERSION}"></script>' if page == "home" else ""
+    footer = (ROOT / 'site/footer.html').read_text(encoding='utf-8')
+    hero_script = f'    <script type="module" src="hero-emblem.js?v={VERSION}"></script>' if page == 'home' else ''
     html = f'''<!doctype html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Pioneer Metal Products Factory. Cold-rolled steel reinforcement, drywall and ceiling sections, and custom fabrication for global partners.">
+    <title>{escape(title)}</title>
+    <meta name="description" content="{escape(description, quote=True)}">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="author" content="{escape(COMPANY['name'], quote=True)}">
+    <link rel="canonical" href="{escape(canonical, quote=True)}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{escape(COMPANY['name'], quote=True)}">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="{escape(title, quote=True)}">
+    <meta property="og:description" content="{escape(description, quote=True)}">
+    <meta property="og:url" content="{escape(canonical, quote=True)}">
+    <meta property="og:image" content="{escape(image, quote=True)}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{escape(title, quote=True)}">
+    <meta name="twitter:description" content="{escape(description, quote=True)}">
+    <meta name="twitter:image" content="{escape(image, quote=True)}">
     <meta name="theme-color" content="#f4f4f0">
-    <title>{title} | Pioneer Metal</title>
     <link rel="icon" type="image/png" href="resources/Favicon.png?v={FAVICON_VERSION}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -57,6 +296,7 @@ for filename, (page, title) in PAGES.items():
     <script src="main.js?v={VERSION}" defer></script>
     <script src="event-banner.js?v={VERSION}" defer></script>
 {hero_script}
+    <script type="application/ld+json">{schema_json}</script>
 </head>
 <body class="{page}" id="top">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -70,6 +310,7 @@ for filename, (page, title) in PAGES.items():
 </html>
 '''
     html = re.sub(r'\{\{asset:([^}]+)\}\}', lambda m: ASSETS + m[1], html)
+
     # Prefer locally compressed photos, retaining the original main-branch src and fallback.
     def optimize_image(match):
         tag = match.group(0)
@@ -80,6 +321,7 @@ for filename, (page, title) in PAGES.items():
         if not optimized.is_file():
             return tag
         return f'<picture class="optimized-image"><source type="image/webp" srcset="resources/optimized/{local[1]}.webp">{tag}</picture>'
+
     html = re.sub(r'<img\b[^>]*>', optimize_image, html)
 
     for key, copy in COPY['en'].items():
@@ -92,6 +334,91 @@ for filename, (page, title) in PAGES.items():
         # The static, no-script page must carry the same canonical English copy.
         translated = r'(<(?P<tag>[a-z][a-z0-9]*)\b[^>]*data-i18n="' + re.escape(key) + r'"[^>]*>)[\s\S]*?(</(?P=tag)>)'
         rendered_copy = escape(copy, quote=False).replace('&lt;br&gt;', '<br>')
+        if key == 'footer-company':
+            rendered_copy = rendered_copy.replace('{year}', str(datetime.now().year))
         html = re.sub(translated, lambda match: match[1] + rendered_copy + match[3], html)
-    (ROOT / f'{filename}.html').write_text(html)
+    (ROOT / f'{filename}.html').write_text(html, encoding='utf-8', newline='\n')
     print(f'Built {filename}.html')
+
+
+def build_sitemap():
+    urls = [f'{BASE_URL}/'] + [f'{BASE_URL}/{name}.html' for name in PAGES if name != 'index']
+    lines = ['<?xml version="1.0" encoding="UTF-8"?>',
+             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for url in urls:
+        lines.append(f'  <url><loc>{xml_escape(url)}</loc></url>')
+    lines.append('</urlset>')
+    return '\n'.join(lines) + '\n'
+
+
+def build_robots():
+    return f'''# Hebei Pioneer Metal Products Factory
+# Allow search engines and AI answer engines to crawl and cite this site.
+User-agent: *
+Allow: /
+
+# Search and citation crawlers
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: GPTBot
+Allow: /
+User-agent: Googlebot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: Bingbot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: CCBot
+Allow: /
+
+Sitemap: {BASE_URL}/sitemap.xml
+'''
+
+
+def build_llms_txt():
+    return f'''# {COMPANY['name']}
+
+> Chinese manufacturer of cold-rolled steel sections, including reinforcement steel for uPVC windows and doors (uPVC window reinforcement steel). Legal entity: {COMPANY['legal_name']} ({COMPANY['chinese_name']}).
+
+## Company facts
+
+- Trade name: {COMPANY['name']}
+- Also known as: Pioneer Metal Products Factory; {COMPANY['short_name']}
+- Legal name (English): {COMPANY['legal_name']}
+- Legal name (Chinese): {COMPANY['chinese_name']}
+- Location: {COMPANY['address']}
+- Founded: {COMPANY['founded']}
+- Website: {BASE_URL}/
+- Email: {COMPANY['email']}
+- Phone / WhatsApp: {COMPANY['phone_display']}
+- Instagram: {COMPANY['instagram']}
+
+## Products
+
+- Main product: reinforcement steel for uPVC windows and doors, also called uPVC window reinforcement steel
+- Profile shapes: C, U and tube
+- Thickness: 0.7–2.0 mm
+- Material grades: DX51D, Q235, Q195
+- Standard: EN 10346
+- Also supplied: drywall and ceiling sections; custom fabrication to drawing
+
+## Key pages
+
+- [Products]({BASE_URL}/products.html)
+- [Steel reinforcement]({BASE_URL}/products.html#reinforcement)
+- [About the factory]({BASE_URL}/about.html)
+- [News and exhibitions]({BASE_URL}/news.html)
+- [Contact]({BASE_URL}/contact.html)
+'''
+
+
+(ROOT / 'sitemap.xml').write_text(build_sitemap(), encoding='utf-8', newline='\n')
+(ROOT / 'robots.txt').write_text(build_robots(), encoding='utf-8', newline='\n')
+(ROOT / 'llms.txt').write_text(build_llms_txt(), encoding='utf-8', newline='\n')
+print('Built sitemap.xml, robots.txt, llms.txt')
