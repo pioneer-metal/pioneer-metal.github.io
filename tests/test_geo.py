@@ -4,7 +4,7 @@ import unittest
 from functools import lru_cache
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 HOST = "https://pioneer-metal.github.io"
@@ -63,6 +63,18 @@ def page_at(path):
 
 
 class GeoPagesTest(unittest.TestCase):
+    def test_custom_inquiry_opens_local_contact_form(self):
+        for locale in LOCALES:
+            products = page_at(file_for(route_path("products.html", locale)))
+            inquiry = next(a for a in products.attrs("a") if a.get("data-i18n") == "btn-inquiry")
+            destination = urlsplit(inquiry["href"])
+            self.assertTrue(destination.path.endswith("contact.html"))
+            self.assertEqual(parse_qs(destination.query), {"product": ["Custom Fabrication"]})
+            self.assertNotIn("target", inquiry)
+            contact = page_at(file_for(route_path("contact.html", locale)))
+            self.assertTrue(any(a.get("data-i18n") == "geo_whatsapp" and a.get("href", "").startswith("https://wa.me/")
+                                for a in contact.attrs("a")))
+
     def test_localization_sources_cover_every_language(self):
         def load(name):
             return json.loads((ROOT / "site" / name).read_text(encoding="utf-8"))
