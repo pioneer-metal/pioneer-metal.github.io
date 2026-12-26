@@ -122,6 +122,11 @@ class GeoPagesTest(unittest.TestCase):
             path = file_for(route_path("products/upvc-steel-reinforcement/", locale))
             self.assertIsNone(re.search(r'<th[^>]*>\s*</th>', path.read_text(encoding="utf-8")))
 
+    def test_home_heading_names_the_product_category(self):
+        for locale in LOCALES:
+            html = file_for(route_path("", locale)).read_text(encoding="utf-8")
+            self.assertRegex(html, r'<h1 class="monument">[\s\S]*?data-i18n="hero_category"[\s\S]*?</h1>')
+
     def test_sitemap_lists_every_localized_route(self):
         from xml.etree import ElementTree
         sitemap = ElementTree.parse(ROOT / "sitemap.xml")

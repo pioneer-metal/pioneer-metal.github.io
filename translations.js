@@ -135,6 +135,7 @@ const i18nData = {
     "theme_dark": "Dark",
     "language_label": "Language",
     "footer_legal_entity": "Legal entity:",
+    "hero_category": "Cold-rolled steel profiles from China",
     "geo_hub_title": "Steel profiles",
     "geo_hub_intro": "Explore reinforcement steel, drywall and ceiling sections, and custom fabrication from Pioneer Metal.",
     "geo_upvc_title": "Galvanized steel reinforcement for uPVC windows and doors",
@@ -297,6 +298,7 @@ const i18nData = {
     "theme_dark": "Oscuro",
     "language_label": "Idioma",
     "footer_legal_entity": "Entidad legal:",
+    "hero_category": "Perfiles de acero laminado en frío de China",
     "geo_hub_title": "Perfiles de acero",
     "geo_hub_intro": "Explore el acero de refuerzo, los perfiles para tabiquería y techos y la fabricación a medida de Pioneer Metal.",
     "geo_upvc_title": "Refuerzo de acero galvanizado para ventanas y puertas de uPVC",
@@ -459,6 +461,7 @@ const i18nData = {
     "theme_dark": "Escuro",
     "language_label": "Idioma",
     "footer_legal_entity": "Entidade legal:",
+    "hero_category": "Perfis de aço laminados a frio da China",
     "geo_hub_title": "Perfis de aço",
     "geo_hub_intro": "Conheça o aço de reforço, os perfis para paredes e tetos e a fabricação sob medida da Pioneer Metal.",
     "geo_upvc_title": "Reforço de aço galvanizado para janelas e portas de uPVC",
@@ -620,7 +623,8 @@ const i18nData = {
     "theme_light": "Светлая",
     "theme_dark": "Тёмная",
     "language_label": "Язык",
-    "footer_legal_entity": "Юридическое лицо:"
+    "footer_legal_entity": "Юридическое лицо:",
+    "hero_category": "Холоднокатаные стальные профили из Китая"
   },
   "ja": {
     "nav-home": "ホーム",
@@ -756,7 +760,8 @@ const i18nData = {
     "theme_light": "ライト",
     "theme_dark": "ダーク",
     "language_label": "言語",
-    "footer_legal_entity": "法人名："
+    "footer_legal_entity": "法人名：",
+    "hero_category": "中国製の冷間圧延鋼材"
   },
   "ko": {
     "nav-home": "홈",
@@ -892,7 +897,8 @@ const i18nData = {
     "theme_light": "라이트",
     "theme_dark": "다크",
     "language_label": "언어",
-    "footer_legal_entity": "법인명:"
+    "footer_legal_entity": "법인명:",
+    "hero_category": "중국산 냉간 압연 강철 프로파일"
   },
   "ar": {
     "nav-home": "الرئيسية",
@@ -1028,7 +1034,8 @@ const i18nData = {
     "theme_light": "فاتح",
     "theme_dark": "داكن",
     "language_label": "اللغة",
-    "footer_legal_entity": "الكيان القانوني:"
+    "footer_legal_entity": "الكيان القانوني:",
+    "hero_category": "قطاعات فولاذية مدرفلة على البارد من الصين"
   },
   "fr": {
     "nav-home": "Accueil",
@@ -1164,7 +1171,8 @@ const i18nData = {
     "theme_light": "Clair",
     "theme_dark": "Sombre",
     "language_label": "Langue",
-    "footer_legal_entity": "Entité juridique :"
+    "footer_legal_entity": "Entité juridique :",
+    "hero_category": "Profilés en acier laminé à froid de Chine"
   },
   "sq": {
     "nav-home": "Ballina",
@@ -1300,7 +1308,8 @@ const i18nData = {
     "theme_light": "E çelët",
     "theme_dark": "E errët",
     "language_label": "Gjuha",
-    "footer_legal_entity": "Subjekti juridik:"
+    "footer_legal_entity": "Subjekti juridik:",
+    "hero_category": "Profile çeliku të petëzuara në të ftohtë nga Kina"
   },
   "sr": {
     "nav-home": "Početna",
@@ -1436,6 +1445,7 @@ const i18nData = {
     "theme_light": "Svetla",
     "theme_dark": "Tamna",
     "language_label": "Језик",
-    "footer_legal_entity": "Pravno lice:"
+    "footer_legal_entity": "Pravno lice:",
+    "hero_category": "Хладно ваљани челични профили из Кине"
   }
 };

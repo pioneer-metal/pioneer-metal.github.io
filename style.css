@@ -82,6 +82,12 @@ html:not(.enhanced) .header-tools { display: none; }
 .hero-composition { display: grid; grid-template-columns: 1fr 1fr; align-items: center; flex: 1; min-width: 0; }
 .monument { font-family: var(--font-display); font-size: clamp(64px, 9.2vw, 148px); line-height: .98; letter-spacing: -.045em; font-weight: 400; }
 .name-line { display: block; }
+.hero-category {
+    display: block;
+    margin-top: 20px;
+    font: 500 var(--step-body)/1.3 var(--font-body);
+    letter-spacing: normal;
+}
 .hero-introduction { min-width: 0; }
 .hero-factory { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
 .hero-factory img { object-position: 42% 58%; }

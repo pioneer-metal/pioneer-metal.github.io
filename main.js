@@ -150,6 +150,9 @@
         setLanguage(language);
     }
     document.querySelector('#language')?.addEventListener('change', event => selectLanguage(event.target.value));
+    document.querySelectorAll('.geo-languages a[hreflang]').forEach(link => {
+        link.addEventListener('click', () => storage.set('preferred-lang', link.hreflang));
+    });
     document.querySelectorAll('[data-profile]').forEach(option => {
         option.addEventListener('click', event => {
             if (!profiles[option.dataset.profile]) return;
