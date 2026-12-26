@@ -133,7 +133,8 @@ const i18nData = {
     "theme_system": "System",
     "theme_light": "Light",
     "theme_dark": "Dark",
-    "language_label": "Language"
+    "language_label": "Language",
+    "footer_legal_entity": "Legal entity:"
   },
   "es": {
     "nav-home": "Inicio",
@@ -268,7 +269,8 @@ const i18nData = {
     "theme_system": "Sistema",
     "theme_light": "Claro",
     "theme_dark": "Oscuro",
-    "language_label": "Idioma"
+    "language_label": "Idioma",
+    "footer_legal_entity": "Entidad legal:"
   },
   "pt": {
     "nav-home": "Início",
@@ -403,7 +405,8 @@ const i18nData = {
     "theme_system": "Sistema",
     "theme_light": "Claro",
     "theme_dark": "Escuro",
-    "language_label": "Idioma"
+    "language_label": "Idioma",
+    "footer_legal_entity": "Entidade legal:"
   },
   "ru": {
     "nav-home": "Главная",
@@ -538,7 +541,8 @@ const i18nData = {
     "theme_system": "Системная",
     "theme_light": "Светлая",
     "theme_dark": "Тёмная",
-    "language_label": "Язык"
+    "language_label": "Язык",
+    "footer_legal_entity": "Юридическое лицо:"
   },
   "ja": {
     "nav-home": "ホーム",
@@ -673,7 +677,8 @@ const i18nData = {
     "theme_system": "システム",
     "theme_light": "ライト",
     "theme_dark": "ダーク",
-    "language_label": "言語"
+    "language_label": "言語",
+    "footer_legal_entity": "法人名："
   },
   "ko": {
     "nav-home": "홈",
@@ -808,7 +813,8 @@ const i18nData = {
     "theme_system": "시스템",
     "theme_light": "라이트",
     "theme_dark": "다크",
-    "language_label": "언어"
+    "language_label": "언어",
+    "footer_legal_entity": "법인명:"
   },
   "ar": {
     "nav-home": "الرئيسية",
@@ -943,7 +949,8 @@ const i18nData = {
     "theme_system": "النظام",
     "theme_light": "فاتح",
     "theme_dark": "داكن",
-    "language_label": "اللغة"
+    "language_label": "اللغة",
+    "footer_legal_entity": "الكيان القانوني:"
   },
   "fr": {
     "nav-home": "Accueil",
@@ -1078,7 +1085,8 @@ const i18nData = {
     "theme_system": "Système",
     "theme_light": "Clair",
     "theme_dark": "Sombre",
-    "language_label": "Langue"
+    "language_label": "Langue",
+    "footer_legal_entity": "Entité juridique :"
   },
   "sq": {
     "nav-home": "Ballina",
@@ -1213,7 +1221,8 @@ const i18nData = {
     "theme_system": "Sistemi",
     "theme_light": "E çelët",
     "theme_dark": "E errët",
-    "language_label": "Gjuha"
+    "language_label": "Gjuha",
+    "footer_legal_entity": "Subjekti juridik:"
   },
   "sr": {
     "nav-home": "Početna",
@@ -1348,6 +1357,7 @@ const i18nData = {
     "theme_system": "Sistem",
     "theme_light": "Svetla",
     "theme_dark": "Tamna",
-    "language_label": "Језик"
+    "language_label": "Језик",
+    "footer_legal_entity": "Pravno lice:"
   }
 };
