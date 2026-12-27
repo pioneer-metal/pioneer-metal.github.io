@@ -1,0 +1,10 @@
+{
+  "C": {"width": "15–80 mm", "height": "10–70 mm", "return": "6–18 mm"},
+  "U": {"width": "10–80 mm", "height": "6–60 mm"},
+  "Tube": {"width": "10–80 mm", "height": "6–60 mm"},
+  "common": {
+    "thickness": "0.7–2.0 mm",
+    "grades": "DX51D · Q235 · Q195",
+    "standard": "EN 10346"
+  }
+}

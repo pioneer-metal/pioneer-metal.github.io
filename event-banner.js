@@ -4,8 +4,10 @@
     const events = typeof siteEvents === 'undefined' ? [] : siteEvents;
     const banner = document.querySelector('[data-event-banner]');
     const root = document.documentElement;
+    const siteRoot = new URL('.', document.currentScript.src);
+    const localePrefix = root.dataset.siteLocale === 'en' ? '' : `${root.dataset.siteLocale}/`;
     const copy = key => (i18nData[root.lang] || i18nData.en)[key] || i18nData.en[key];
-    const path = event => `event-${event.id}.html`;
+    const path = event => new URL(`${localePrefix}event-${event.id}.html`, siteRoot).href;
     const status = (event, now) => {
         const start = Date.parse(event.startsAt);
         const end = Date.parse(event.endsAt);

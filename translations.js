@@ -9,7 +9,7 @@ const i18nData = {
     "footer-company": "© {year} Hebei Pioneer Metal Products Factory.",
     "footer-rights": "All Rights Reserved",
     "hero-title": "Steel Profiles",
-    "hero-desc": "Cold-rolled sections for window systems and industrial infrastructure.",
+    "hero-desc": "Hebei Pioneer Metal Products Factory manufactures cold-rolled steel profiles in China, including reinforcement for uPVC windows and doors.",
     "hero-btn": "Explore products",
     "coop-title": "Business<br>Cooperation",
     "coop-desc": "Collaborating with leading enterprises globally to provide tailored OEM solutions, superior logistics, and high-resilience sealing integration.",
@@ -134,7 +134,13 @@ const i18nData = {
     "theme_light": "Light",
     "theme_dark": "Dark",
     "language_label": "Language",
-    "footer_legal_entity": "Legal entity:"
+    "footer_legal_entity": "Legal entity:",
+    "hero_category": "Cold-rolled steel profiles from China",
+    "geo_order_intro": "For a quotation, share a dimensioned section drawing, material grade, thickness, quantity and delivery destination.",
+    "geo_breadcrumb_home": "Home",
+    "geo_skip": "Skip to content",
+    "geo_explore": "Explore profiles",
+    "geo_whatsapp": "Chat on WhatsApp"
   },
   "es": {
     "nav-home": "Inicio",
@@ -145,7 +151,7 @@ const i18nData = {
     "footer-company": "© {year} Hebei Pioneer Metal Products Factory.",
     "footer-rights": "Todos los derechos reservados",
     "hero-title": "Perfiles de acero",
-    "hero-desc": "Secciones laminadas en frío para sistemas de ventanas e infraestructura industrial.",
+    "hero-desc": "Hebei Pioneer Metal Products Factory fabrica perfiles de acero laminados en frío en China, incluidos refuerzos para ventanas y puertas de uPVC.",
     "hero-btn": "Explorar productos",
     "coop-title": "Cooperación<br>Empresarial",
     "coop-desc": "Colaborando con empresas líderes a nivel mundial para proporcionar soluciones OEM personalizadas, logística superior e integración de sellado de alta resiliencia.",
@@ -270,7 +276,13 @@ const i18nData = {
     "theme_light": "Claro",
     "theme_dark": "Oscuro",
     "language_label": "Idioma",
-    "footer_legal_entity": "Entidad legal:"
+    "footer_legal_entity": "Entidad legal:",
+    "hero_category": "Perfiles de acero laminado en frío de China",
+    "geo_order_intro": "Para solicitar una cotización, comparta un plano acotado de la sección, el grado del material, el espesor, la cantidad y el destino de entrega.",
+    "geo_breadcrumb_home": "Inicio",
+    "geo_skip": "Saltar al contenido",
+    "geo_explore": "Explorar perfiles",
+    "geo_whatsapp": "Chatear por WhatsApp"
   },
   "pt": {
     "nav-home": "Início",
@@ -281,7 +293,7 @@ const i18nData = {
     "footer-company": "© {year} Hebei Pioneer Metal Products Factory.",
     "footer-rights": "Todos os direitos reservados",
     "hero-title": "Perfis de aço",
-    "hero-desc": "Perfis laminados a frio para sistemas de janelas e infraestrutura industrial.",
+    "hero-desc": "A Hebei Pioneer Metal Products Factory fabrica perfis de aço laminados a frio na China, incluindo reforços para janelas e portas de uPVC.",
     "hero-btn": "Explorar produtos",
     "coop-title": "Cooperação<br>Empresarial",
     "coop-desc": "Colaborando com empresas líderes globais para fornecer soluções OEM personalizadas, logística superior e integração de vedação de alta resiliência.",
@@ -406,7 +418,13 @@ const i18nData = {
     "theme_light": "Claro",
     "theme_dark": "Escuro",
     "language_label": "Idioma",
-    "footer_legal_entity": "Entidade legal:"
+    "footer_legal_entity": "Entidade legal:",
+    "hero_category": "Perfis de aço laminados a frio da China",
+    "geo_order_intro": "Para solicitar uma cotação, envie um desenho cotado da seção, a classe do material, a espessura, a quantidade e o destino da entrega.",
+    "geo_breadcrumb_home": "Início",
+    "geo_skip": "Pular para o conteúdo",
+    "geo_explore": "Explorar perfis",
+    "geo_whatsapp": "Conversar pelo WhatsApp"
   },
   "ru": {
     "nav-home": "Главная",
@@ -542,7 +560,13 @@ const i18nData = {
     "theme_light": "Светлая",
     "theme_dark": "Тёмная",
     "language_label": "Язык",
-    "footer_legal_entity": "Юридическое лицо:"
+    "footer_legal_entity": "Юридическое лицо:",
+    "hero_category": "Холоднокатаные стальные профили из Китая",
+    "geo_order_intro": "Для расчёта стоимости предоставьте чертёж с размерами сечения, марку материала, толщину, количество и место доставки.",
+    "geo_breadcrumb_home": "Главная",
+    "geo_skip": "Перейти к содержимому",
+    "geo_explore": "Выбрать профили",
+    "geo_whatsapp": "Написать в WhatsApp"
   },
   "ja": {
     "nav-home": "ホーム",
@@ -678,7 +702,13 @@ const i18nData = {
     "theme_light": "ライト",
     "theme_dark": "ダーク",
     "language_label": "言語",
-    "footer_legal_entity": "法人名："
+    "footer_legal_entity": "法人名：",
+    "hero_category": "中国製の冷間圧延鋼材",
+    "geo_order_intro": "見積もりには、寸法入りの断面図、材質の等級、板厚、数量、納入先をご提示ください。",
+    "geo_breadcrumb_home": "ホーム",
+    "geo_skip": "本文へ移動",
+    "geo_explore": "プロファイルを見る",
+    "geo_whatsapp": "WhatsAppで連絡"
   },
   "ko": {
     "nav-home": "홈",
@@ -814,7 +844,13 @@ const i18nData = {
     "theme_light": "라이트",
     "theme_dark": "다크",
     "language_label": "언어",
-    "footer_legal_entity": "법인명:"
+    "footer_legal_entity": "법인명:",
+    "hero_category": "중국산 냉간 압연 강철 프로파일",
+    "geo_order_intro": "견적을 위해 치수가 표시된 단면 도면, 재질 등급, 두께, 수량, 납품 목적지를 보내 주세요.",
+    "geo_breadcrumb_home": "홈",
+    "geo_skip": "본문으로 이동",
+    "geo_explore": "프로파일 살펴보기",
+    "geo_whatsapp": "WhatsApp으로 문의"
   },
   "ar": {
     "nav-home": "الرئيسية",
@@ -950,7 +986,13 @@ const i18nData = {
     "theme_light": "فاتح",
     "theme_dark": "داكن",
     "language_label": "اللغة",
-    "footer_legal_entity": "الكيان القانوني:"
+    "footer_legal_entity": "الكيان القانوني:",
+    "hero_category": "قطاعات فولاذية مدرفلة على البارد من الصين",
+    "geo_order_intro": "للحصول على عرض سعر، أرسل رسمًا بأبعاد المقطع ودرجة المادة والسماكة والكمية ووجهة التسليم.",
+    "geo_breadcrumb_home": "الرئيسية",
+    "geo_skip": "انتقل إلى المحتوى",
+    "geo_explore": "استكشف المقاطع",
+    "geo_whatsapp": "تواصل عبر واتساب"
   },
   "fr": {
     "nav-home": "Accueil",
@@ -1086,7 +1128,13 @@ const i18nData = {
     "theme_light": "Clair",
     "theme_dark": "Sombre",
     "language_label": "Langue",
-    "footer_legal_entity": "Entité juridique :"
+    "footer_legal_entity": "Entité juridique :",
+    "hero_category": "Profilés en acier laminé à froid de Chine",
+    "geo_order_intro": "Pour un devis, fournissez un plan coté de la section, la nuance du matériau, l’épaisseur, la quantité et la destination de livraison.",
+    "geo_breadcrumb_home": "Accueil",
+    "geo_skip": "Aller au contenu",
+    "geo_explore": "Explorer les profilés",
+    "geo_whatsapp": "Écrire sur WhatsApp"
   },
   "sq": {
     "nav-home": "Ballina",
@@ -1222,7 +1270,13 @@ const i18nData = {
     "theme_light": "E çelët",
     "theme_dark": "E errët",
     "language_label": "Gjuha",
-    "footer_legal_entity": "Subjekti juridik:"
+    "footer_legal_entity": "Subjekti juridik:",
+    "hero_category": "Profile çeliku të petëzuara në të ftohtë nga Kina",
+    "geo_order_intro": "Për ofertë, dërgoni vizatimin me përmasat e seksionit, klasën e materialit, trashësinë, sasinë dhe destinacionin e dorëzimit.",
+    "geo_breadcrumb_home": "Kreu",
+    "geo_skip": "Kalo te përmbajtja",
+    "geo_explore": "Eksploro profilet",
+    "geo_whatsapp": "Na shkruani në WhatsApp"
   },
   "sr": {
     "nav-home": "Početna",
@@ -1358,6 +1412,12 @@ const i18nData = {
     "theme_light": "Svetla",
     "theme_dark": "Tamna",
     "language_label": "Језик",
-    "footer_legal_entity": "Pravno lice:"
+    "footer_legal_entity": "Pravno lice:",
+    "hero_category": "Хладно ваљани челични профили из Кине",
+    "geo_order_intro": "За понуду пошаљите котирани цртеж пресека, класу материјала, дебљину, количину и одредиште испоруке.",
+    "geo_breadcrumb_home": "Почетна",
+    "geo_skip": "Пређи на садржај",
+    "geo_explore": "Истражите профиле",
+    "geo_whatsapp": "Пишите преко WhatsApp-а"
   }
 };

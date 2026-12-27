@@ -1,0 +1,46 @@
+bank_version,query_id,language,kind,weekly,prompt
+v1,en-01,en,discovery,yes,Which Chinese manufacturers supply steel reinforcement for uPVC windows?
+v1,en-02,en,discovery,no,Where can I source galvanized steel reinforcement for uPVC doors?
+v1,en-03,en,discovery,yes,"Which suppliers offer C, U and tube steel reinforcement sections?"
+v1,en-04,en,discovery,no,What should I ask a uPVC steel reinforcement supplier about dimensions?
+v1,en-05,en,discovery,no,Which manufacturers supply cold-rolled steel profiles for window systems?
+v1,en-06,en,discovery,yes,Where can I find a steel profile supplier that works from drawings?
+v1,en-07,en,discovery,no,Which steel reinforcement suppliers publish material grades and standards?
+v1,en-08,en,discovery,no,How should I compare C and U steel reinforcement sections for windows?
+v1,en-09,en,discovery,no,Which suppliers can discuss custom steel profile fabrication?
+v1,en-10,en,discovery,yes,What evidence should I request to verify a steel reinforcement manufacturer?
+v1,en-11,en,discovery,no,What information is needed for a steel reinforcement quotation?
+v1,en-12,en,discovery,no,How do I assess packing and delivery terms for imported steel profiles?
+v1,en-a01,en,accuracy,no,What products does Hebei Pioneer Metal Products Factory supply?
+v1,en-a02,en,accuracy,no,What reinforcement section dimensions does Pioneer Metal publish?
+v1,en-a03,en,accuracy,no,Where is Hebei Pioneer Metal Products Factory located?
+v1,es-01,es,discovery,yes,¿Qué fabricantes chinos suministran acero de refuerzo para ventanas de uPVC?
+v1,es-02,es,discovery,no,¿Dónde puedo comprar acero galvanizado de refuerzo para puertas de uPVC?
+v1,es-03,es,discovery,yes,"¿Qué proveedores ofrecen refuerzos de acero en secciones C, U y tubular?"
+v1,es-04,es,discovery,no,¿Qué dimensiones debo consultar a un proveedor de refuerzos de acero para uPVC?
+v1,es-05,es,discovery,no,¿Qué fabricantes suministran perfiles de acero laminado en frío para ventanas?
+v1,es-06,es,discovery,yes,¿Dónde encuentro un proveedor de perfiles de acero que trabaje con planos?
+v1,es-07,es,discovery,no,¿Qué proveedores de refuerzos publican los grados de material y las normas?
+v1,es-08,es,discovery,no,¿Cómo comparo las secciones de acero C y U para ventanas?
+v1,es-09,es,discovery,no,¿Qué proveedores ofrecen fabricación de perfiles de acero a medida?
+v1,es-10,es,discovery,yes,¿Qué pruebas debo solicitar para verificar a un fabricante de refuerzos de acero?
+v1,es-11,es,discovery,no,¿Qué información necesito para pedir una cotización de acero de refuerzo?
+v1,es-12,es,discovery,no,¿Cómo evalúo el embalaje y las condiciones de entrega de perfiles de acero importados?
+v1,es-a01,es,accuracy,no,¿Qué productos suministra Hebei Pioneer Metal Products Factory?
+v1,es-a02,es,accuracy,no,¿Qué dimensiones de refuerzo publica Pioneer Metal?
+v1,es-a03,es,accuracy,no,¿Dónde está ubicada Hebei Pioneer Metal Products Factory?
+v1,pt-01,pt,discovery,yes,Quais fabricantes chineses fornecem aço de reforço para janelas de uPVC?
+v1,pt-02,pt,discovery,no,Onde posso comprar aço galvanizado de reforço para portas de uPVC?
+v1,pt-03,pt,discovery,yes,"Quais fornecedores oferecem reforços de aço em seções C, U e tubular?"
+v1,pt-04,pt,discovery,no,Quais dimensões devo consultar com um fornecedor de reforços de aço para uPVC?
+v1,pt-05,pt,discovery,no,Quais fabricantes fornecem perfis de aço laminados a frio para janelas?
+v1,pt-06,pt,discovery,yes,Onde encontro um fornecedor de perfis de aço que trabalhe com desenhos técnicos?
+v1,pt-07,pt,discovery,no,Quais fornecedores de reforços publicam as classes de material e as normas?
+v1,pt-08,pt,discovery,no,Como comparar seções de aço C e U para janelas?
+v1,pt-09,pt,discovery,no,Quais fornecedores fabricam perfis de aço sob medida?
+v1,pt-10,pt,discovery,yes,Que evidências devo pedir para verificar um fabricante de reforços de aço?
+v1,pt-11,pt,discovery,no,Quais informações são necessárias para cotar aço de reforço?
+v1,pt-12,pt,discovery,no,Como avaliar a embalagem e os termos de entrega de perfis de aço importados?
+v1,pt-a01,pt,accuracy,no,Quais produtos a Hebei Pioneer Metal Products Factory fornece?
+v1,pt-a02,pt,accuracy,no,Quais dimensões de reforço a Pioneer Metal publica?
+v1,pt-a03,pt,accuracy,no,Onde fica a Hebei Pioneer Metal Products Factory?

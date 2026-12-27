@@ -6,7 +6,7 @@
   <p data-i18n="prod-intro" data-reveal="">
    High-performance cold-rolled steel profiles engineered for durability and exact specifications.
   </p>
-  <a class="button" href="#reinforcement">
+  <a class="button" data-i18n="geo_explore" href="#reinforcement">
    Explore profiles
   </a>
  </div>
@@ -31,7 +31,7 @@
   <a class="button" data-i18n="btn-catalog" href="{{asset:Pioneer_2025_ReinforcementSteel.pdf}}" rel="noopener" target="_blank">
    Download e-catalog
   </a>
-  <a class="text-link" data-i18n="discuss_section" href="contact.html?product=Steel%20Reinforcement">
+  <a class="text-link" data-i18n="discuss_section" data-inquiry="steel-reinforcement" href="contact.html?product=Steel%20Reinforcement">
    Discuss your section
   </a>
  </div>
@@ -83,57 +83,10 @@
      C section catalogue dimensions
     </caption>
     <tbody>
-     <tr>
-      <th data-i18n="width" scope="row">
-       Width (W)
-      </th>
-      <td>
-       15–80 mm
-      </td>
-     </tr>
-     <tr>
-      <th data-i18n="height" scope="row">
-       Height (H)
-      </th>
-      <td>
-       10–70 mm
-      </td>
-     </tr>
-     <tr>
-      <th data-i18n="return" scope="row">
-       Return (W1)
-      </th>
-      <td>
-       6–18 mm
-      </td>
-     </tr>
-     <tr>
-      <th data-i18n="thickness" scope="row">
-       Thickness
-      </th>
-      <td>
-       0.7–2.0 mm
-      </td>
-     </tr>
-     <tr>
-      <th data-i18n="grades" scope="row">
-       Material grades
-      </th>
-      <td>
-       DX51D · Q235 · Q195
-      </td>
-     </tr>
-     <tr>
-      <th data-i18n="standard" scope="row">
-       Standard
-      </th>
-      <td>
-       EN 10346
-      </td>
-     </tr>
+     {{spec_rows:C}}
     </tbody>
    </table>
-   <a class="button" data-i18n="discuss_section" href="contact.html?product=Steel%20Reinforcement&amp;section=C">
+   <a class="button" data-i18n="discuss_section" data-inquiry="steel-reinforcement-c" href="contact.html?product=Steel%20Reinforcement&amp;section=C">
     Discuss your section
    </a>
   </div>
@@ -157,49 +110,10 @@
      U section catalogue dimensions
     </caption>
     <tbody>
-     <tr>
-      <th data-i18n="width" scope="row">
-       Width (W)
-      </th>
-      <td>
-       10–80 mm
-      </td>
-     </tr>
-     <tr>
-      <th data-i18n="height" scope="row">
-       Height (H)
-      </th>
-      <td>
-       6–60 mm
-      </td>
-     </tr>
-     <tr>
-      <th data-i18n="thickness" scope="row">
-       Thickness
-      </th>
-      <td>
-       0.7–2.0 mm
-      </td>
-     </tr>
-     <tr>
-      <th data-i18n="grades" scope="row">
-       Material grades
-      </th>
-      <td>
-       DX51D · Q235 · Q195
-      </td>
-     </tr>
-     <tr>
-      <th data-i18n="standard" scope="row">
-       Standard
-      </th>
-      <td>
-       EN 10346
-      </td>
-     </tr>
+     {{spec_rows:U}}
     </tbody>
    </table>
-   <a class="button" data-i18n="discuss_section" href="contact.html?product=Steel%20Reinforcement&amp;section=U">
+   <a class="button" data-i18n="discuss_section" data-inquiry="steel-reinforcement-u" href="contact.html?product=Steel%20Reinforcement&amp;section=U">
     Discuss your section
    </a>
   </div>
@@ -223,55 +137,19 @@
      Tube section catalogue dimensions
     </caption>
     <tbody>
-     <tr>
-      <th data-i18n="width" scope="row">
-       Width (W)
-      </th>
-      <td>
-       10–80 mm
-      </td>
-     </tr>
-     <tr>
-      <th data-i18n="height" scope="row">
-       Height (H)
-      </th>
-      <td>
-       6–60 mm
-      </td>
-     </tr>
-     <tr>
-      <th data-i18n="thickness" scope="row">
-       Thickness
-      </th>
-      <td>
-       0.7–2.0 mm
-      </td>
-     </tr>
-     <tr>
-      <th data-i18n="grades" scope="row">
-       Material grades
-      </th>
-      <td>
-       DX51D · Q235 · Q195
-      </td>
-     </tr>
-     <tr>
-      <th data-i18n="standard" scope="row">
-       Standard
-      </th>
-      <td>
-       EN 10346
-      </td>
-     </tr>
+     {{spec_rows:Tube}}
     </tbody>
    </table>
-   <a class="button" data-i18n="discuss_section" href="contact.html?product=Steel%20Reinforcement&amp;section=Tube">
+   <a class="button" data-i18n="discuss_section" data-inquiry="steel-reinforcement-tube" href="contact.html?product=Steel%20Reinforcement&amp;section=Tube">
     Discuss your section
    </a>
   </div>
  </div>
  <p class="section-note" data-i18n="verify_fit">
   Confirm the dimensions against your uPVC profile before ordering.
+ </p>
+ <p data-i18n="geo_order_intro">
+  For a quotation, share a dimensioned section drawing, material grade, thickness, quantity and delivery destination.
  </p>
  <a class="text-link" data-i18n="catalogue_specs" href="{{asset:Pioneer_2025_ReinforcementSteel.pdf}}#page=3" rel="noopener" target="_blank">
   Catalogue specifications
@@ -291,7 +169,7 @@
   <p data-i18n="catalogue_soon" data-reveal="">
    The dedicated catalogue is coming soon. Contact our team for the available framing sections.
   </p>
-  <a class="button" data-i18n="ask_framing" href="contact.html?product=Drywall%20and%20Ceiling">
+  <a class="button" data-i18n="ask_framing" data-inquiry="drywall-ceiling" href="contact.html?product=Drywall%20and%20Ceiling">
    Ask about framing
   </a>
  </div>
@@ -310,7 +188,7 @@
   <p data-i18n="custom_intro" data-reveal="">
    Share your drawing, application and quantity so we can discuss the right manufacturing approach.
   </p>
-  <a class="button" data-i18n="btn-inquiry" href="https://wa.me/8613656714278" rel="noopener" target="_blank">
+  <a class="button" data-i18n="btn-inquiry" data-inquiry="custom-fabrication" href="contact.html?product=Custom%20Fabrication">
    Inquiry now
   </a>
  </div>
