@@ -75,6 +75,15 @@ class GeoPagesTest(unittest.TestCase):
             self.assertTrue(any(a.get("data-i18n") == "geo_whatsapp" and a.get("href", "").startswith("https://wa.me/")
                                 for a in contact.attrs("a")))
 
+    def test_contact_calls_have_context_for_inquiry_click_events(self):
+        for route in ROUTES:
+            for locale in LOCALES:
+                page = page_at(file_for(route_path(route, locale)))
+                for attrs in page.attrs("a"):
+                    if "contact.html" not in attrs.get("href", "") or attrs.get("data-page") == "contact":
+                        continue
+                    self.assertTrue(attrs.get("data-inquiry"), (route, locale, attrs))
+
     def test_localization_sources_cover_every_language(self):
         def load(name):
             return json.loads((ROOT / "site" / name).read_text(encoding="utf-8"))

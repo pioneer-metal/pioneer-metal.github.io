@@ -55,7 +55,7 @@ def detail(event):
     <div data-reveal><dt data-i18n="event_partner">Exhibition partner</dt><dd><a class="text-link" href="{partner['url']}" target="_blank" rel="noopener">{partner['name']} ↗</a></dd></div>
    </dl>
    <div class="event-actions">
-    <a class="button" data-event-meeting="{e['id']}" data-i18n="event_meeting" href="contact.html?subject={subject}">Arrange a meeting</a>
+    <a class="button" data-event-meeting="{e['id']}" data-inquiry="event-meeting" data-i18n="event_meeting" href="contact.html?subject={subject}">Arrange a meeting</a>
     <a class="text-link" data-i18n="event_official" href="{e['url']}" target="_blank" rel="noopener">Official fair website ↗</a>
    </div>
    <p class="small event-time-note" data-i18n="event_time_note">Dates and status follow Istanbul local time.</p>
